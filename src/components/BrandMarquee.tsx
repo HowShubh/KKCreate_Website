@@ -10,9 +10,17 @@ import type { Brand } from "@/lib/brands";
 // with a dark-background variant swaps to it, and a plain dark-ink logo
 // (`mono`) is shown white so it doesn't vanish on ink. A brand shows its name
 // beside the logo only when the logo is a symbol rather than a wordmark.
-export function BrandMarquee({ brands }: { brands: Brand[] }) {
+export function BrandMarquee({
+  brands,
+  surface = "canvas",
+}: {
+  brands: Brand[];
+  /** Background the strip sits on, so the edge fades blend into it. */
+  surface?: "canvas" | "canvas-2";
+}) {
   // Two identical copies so the CSS translateX(-50%) loops seamlessly.
   const loop = [...brands, ...brands];
+  const fade = surface === "canvas-2" ? "from-canvas-2" : "from-canvas";
 
   return (
     // The loop covers one full copy of the track per duration, so the pixel
@@ -22,8 +30,8 @@ export function BrandMarquee({ brands }: { brands: Brand[] }) {
       style={{ "--marquee-duration": "80s" } as React.CSSProperties}
     >
       {/* Edge fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-canvas to-transparent md:w-32" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-canvas to-transparent md:w-32" />
+      <div className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r ${fade} to-transparent md:w-32`} />
+      <div className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l ${fade} to-transparent md:w-32`} />
 
       <ul className="marquee-track flex w-max items-center gap-12 md:gap-20">
         {loop.map((brand, i) => (

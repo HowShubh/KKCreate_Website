@@ -23,7 +23,7 @@ export default async function HomePage() {
   const settings = await getSiteSettings();
   const filmedPlaces = await getFilmedPlaces();
   const [liveEpisodes, formats, brands] = await Promise.all([
-    getPodcastEpisodes(6),
+    getPodcastEpisodes(4),
     getLearnFormats(),
     getBrands(),
   ]);
@@ -31,7 +31,7 @@ export default async function HomePage() {
   // podcast videos from Sanity (no durations, so those lines stay blank).
   const episodes = liveEpisodes.length
     ? liveEpisodes
-    : formats.podcast.videos.map((v, i) => ({
+    : formats.podcast.videos.slice(0, 4).map((v, i) => ({
         id: `${v.url}-${i}`,
         title: v.title,
         url: v.url,
@@ -109,31 +109,38 @@ export default async function HomePage() {
         </Reveal>
       </Section>
 
-      {/* Numbers band — two all-time headline stats */}
-      <section className="bg-canvas-2 py-10 text-content md:py-14">
+      {/* Our stats — the two all-time numbers side by side at every width,
+          then the brands that have already bought that reach. */}
+      <section id="stats" className="bg-canvas-2 py-10 text-content md:py-14">
         <div className="container-page">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-saffron">
-            {GROWTH.kicker}
+          <p className="text-xs font-semibold uppercase tracking-widest text-saffron">
+            Our stats
           </p>
-          <div className="mt-8 grid gap-12 md:grid-cols-2 md:gap-0">
+          <div className="mt-6 grid grid-cols-2 gap-6 md:gap-0">
             {GROWTH.stats.map((s, i) => (
               <Reveal
                 key={s.label}
                 delay={i * 120}
                 className={
                   i > 0
-                    ? "border-t border-content/10 pt-12 md:border-l md:border-t-0 md:pl-16 md:pt-0"
-                    : "md:pr-16"
+                    ? "border-l border-content/10 pl-6 md:pl-16"
+                    : "pr-4 md:pr-16"
                 }
               >
-                <p className="text-sm font-medium uppercase tracking-wide text-content/55">
+                <p className="text-xs font-medium uppercase tracking-wide text-content/55 sm:text-sm">
                   {s.label}
                 </p>
-                <div className="mt-3 font-display text-7xl font-extrabold leading-[0.9] tracking-tight text-content md:text-[7.5rem]">
-                  <CountUp value={s.value} />
-                  {s.plus && <span className="text-saffron">{s.plus}</span>}
+                {/* "6 / billion+" on two lines on a phone; from sm up the unit
+                    joins the number on one line, sized so "11.5 million" still
+                    fits beside "6 billion+". */}
+                <div className="mt-2 font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-content sm:mt-3 sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
+                  <CountUp value={s.value} />{" "}
+                  <span className="block sm:inline">
+                    {s.unit}
+                    {s.plus && <span className="text-saffron">{s.plus}</span>}
+                  </span>
                 </div>
-                <p className="mt-6 max-w-sm text-lg leading-relaxed text-content/60">
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-content/60 sm:mt-4 sm:text-lg">
                   {s.caption.prefix}
                   <span className="font-serif italic text-content/75">
                     {s.caption.emphasis}
@@ -144,19 +151,14 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-      </section>
 
-      {/* Brands we've worked with — sits right after the numbers, so the proof
-          of scale and the proof of who trusts us read as one run. */}
-      <section className="py-8 md:py-12">
-        <div className="container-page">
-          <SectionHeading
-            kicker="Trusted by"
-            title="Brands we've worked with"
-          />
-        </div>
-        <div className="mt-10">
-          <BrandMarquee brands={brands} />
+        <div className="mt-12 md:mt-16">
+          <p className="container-page text-xs font-semibold uppercase tracking-widest text-content/50">
+            Brands we've worked with
+          </p>
+          <div className="mt-4">
+            <BrandMarquee brands={brands} surface="canvas-2" />
+          </div>
         </div>
       </section>
 
@@ -183,15 +185,12 @@ export default async function HomePage() {
         </Reveal>
       </Section>
 
-      {/* The Podcast — latest long-form episodes from the Learn channel */}
-      <PodcastRow episodes={episodes} watchUrl={formats.podcast.linkUrl} />
-
-      {/* Learn with us — the flagship course, then the rest of the catalog in
-          the Sanity ranking (the flagship is left out of the grid since it's
-          right above it). */}
+      {/* Learn by KK Create — the learning vertical in one section: the
+          podcast, then the flagship course and the workshops (Sanity order;
+          the flagship is left out of the grid since it's right above it). */}
       <Section id="learn">
         <SectionHeading
-          kicker="Learn with us"
+          kicker="Learn by KK Create"
           title={
             <>
               The classroom{" "}
@@ -201,16 +200,32 @@ export default async function HomePage() {
             </>
           }
         />
-        <div className="mt-10">
-          <FlagshipBlock />
+
+        {/* Two mirrored sub-blocks: a label, a grid, a centred link. */}
+        <div className="mt-12">
+          <p className="text-xs font-semibold uppercase tracking-widest text-content/50">
+            Creators Podcast
+          </p>
+          <div className="mt-5">
+            <PodcastRow episodes={episodes} watchUrl={formats.podcast.linkUrl} />
+          </div>
         </div>
-        <div className="mt-5">
-          <Catalog
-            items={catalogItems.filter((item) => !item.flagship)}
-            limit={4}
-            columns={4}
-            viewAllHref="/catalog"
-          />
+
+        <div className="mt-16 md:mt-20">
+          <p className="text-xs font-semibold uppercase tracking-widest text-content/50">
+            Courses &amp; workshops
+          </p>
+          <div className="mt-5">
+            <FlagshipBlock />
+          </div>
+          <div className="mt-5">
+            <Catalog
+              items={catalogItems.filter((item) => !item.flagship)}
+              limit={4}
+              columns={4}
+              viewAllHref="/catalog"
+            />
+          </div>
         </div>
       </Section>
 

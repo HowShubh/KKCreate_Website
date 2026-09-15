@@ -393,14 +393,15 @@ export const WHAT_WE_DO: WhatWeDoItem[] = [
 ];
 
 // Home "growth" band — one featured stat on the left, a list on the right.
-// All-time numbers for the home "numbers" band: two headline stats, each
-// with a one-line caption. Update the values here as the channels grow.
+// All-time numbers for the home "Our stats" band: two headline stats, each
+// with a one-line caption. `value` is the figure that counts up, `unit` the
+// word after it ("6" + "billion"). Update here as the channels grow.
 export const GROWTH = {
-  kicker: "All time",
   stats: [
     {
       label: "Total views",
-      value: "6B",
+      value: "6",
+      unit: "billion",
       plus: "+",
       caption: {
         prefix: "More than the population of ",
@@ -410,7 +411,8 @@ export const GROWTH = {
     },
     {
       label: "Total followers",
-      value: "11.5M",
+      value: "11.5",
+      unit: "million",
       plus: "",
       caption: {
         prefix: "Across ",
