@@ -427,7 +427,7 @@ function EditorInner({
           <button
             type="button"
             onClick={() => setSettingsOpen((o) => !o)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`rounded-none border px-4 py-1.5 text-sm font-medium transition-colors ${
               settingsOpen
                 ? "border-saffron text-saffron"
                 : "border-hairline text-content hover:border-saffron hover:text-saffron"
@@ -439,7 +439,7 @@ function EditorInner({
             type="button"
             onClick={() => publish()}
             disabled={flags.isPublished && !flags.hasDraft && saveState === "saved"}
-            className="rounded-full bg-saffron px-5 py-1.5 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark disabled:opacity-40"
+            className="rounded-none bg-action px-5 py-1.5 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover disabled:opacity-40"
           >
             {flags.isPublished ? "Publish changes" : "Publish"}
           </button>
@@ -464,14 +464,14 @@ function EditorInner({
                 <button
                   type="button"
                   onClick={() => setWarnings(null)}
-                  className="rounded-full border border-hairline px-4 py-1.5 text-sm font-medium text-content hover:border-saffron hover:text-saffron"
+                  className="rounded-none border border-hairline px-4 py-1.5 text-sm font-medium text-content hover:border-saffron hover:text-saffron"
                 >
                   Keep editing
                 </button>
                 <button
                   type="button"
                   onClick={() => publish(true)}
-                  className="rounded-full bg-saffron px-4 py-1.5 text-sm font-semibold text-paper hover:bg-saffron-dark"
+                  className="rounded-none bg-action px-4 py-1.5 text-sm font-semibold text-on-action hover:bg-action-hover"
                 >
                   Publish anyway
                 </button>
@@ -651,7 +651,7 @@ function SettingsPanel({
   const [copied, setCopied] = useState(false);
   const label = "block font-mono text-[11px] uppercase tracking-wider text-content-soft/70";
   const field =
-    "mt-1.5 w-full rounded-lg border border-hairline bg-transparent px-3 py-2 text-sm text-content outline-none focus:border-saffron";
+    "mt-1.5 w-full rounded-none border border-hairline bg-transparent px-3 py-2 text-sm text-content outline-none focus:border-saffron";
 
   async function discardDraft() {
     if (!window.confirm("Discard the unpublished changes and go back to the published version?")) return;
@@ -689,7 +689,7 @@ function SettingsPanel({
             <ImageSlot
               value={meta.cover ?? undefined}
               onChange={(cover) => updateMeta({ cover })}
-              frameClass="aspect-[16/10] rounded-lg"
+              frameClass="aspect-[16/10] rounded-none"
               sizeHint="thumbnail"
             />
           </div>
@@ -773,7 +773,7 @@ function SettingsPanel({
                   window.prompt("Copy the preview link:", previewUrl);
                 }
               }}
-              className="mt-2 w-full rounded-full border border-saffron/40 px-4 py-2 text-sm font-semibold text-saffron transition-colors hover:bg-saffron/10"
+              className="mt-2 w-full rounded-none border border-saffron/40 px-4 py-2 text-sm font-semibold text-saffron transition-colors hover:bg-saffron/10"
             >
               {copied ? "Link copied ✓" : "Copy reviewer link"}
             </button>

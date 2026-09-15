@@ -25,7 +25,7 @@ export function WhatWeDo() {
               aria-label={item.title}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`group relative cursor-pointer overflow-hidden rounded-xl bg-canvas-2 outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-saffron ${
+              className={`group relative cursor-pointer overflow-hidden rounded-none bg-canvas-2 outline-none transition-[flex-grow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-saffron ${
                 isActive ? "flex-[3.5]" : "flex-[1]"
               }`}
             >
@@ -67,7 +67,7 @@ export function WhatWeDo() {
           return (
             <div
               key={item.title}
-              className={`relative overflow-hidden rounded-xl bg-canvas-2 ${
+              className={`relative overflow-hidden rounded-none bg-canvas-2 ${
                 top ? "col-span-3 aspect-[4/3]" : "col-span-2 aspect-[3/4]"
               }`}
             >

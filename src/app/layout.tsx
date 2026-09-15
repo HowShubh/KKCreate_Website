@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
+import "./dark-palette-experiment.css";
 import { Analytics } from "@vercel/analytics/next";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -9,6 +10,9 @@ import { Footer } from "@/components/Footer";
 import { SITE } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 import { SITE_URL } from "@/lib/siteUrl";
+
+// Set to false to restore the teal dark palette; light mode is unaffected.
+const USE_WARM_BLACK_DARK_THEME = true;
 
 const sans = Inter({
   subsets: ["latin"],
@@ -60,6 +64,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-dark-palette={USE_WARM_BLACK_DARK_THEME ? "warm-black" : undefined}
       className={`${sans.variable} ${serif.variable} ${essaySerif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >

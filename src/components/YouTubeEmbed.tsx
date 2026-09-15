@@ -6,7 +6,7 @@ export function YouTubeEmbed({
   title?: string;
 }) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-ink">
+    <div className="relative aspect-video w-full overflow-hidden rounded-none bg-ink">
       <iframe
         className="absolute inset-0 h-full w-full"
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}

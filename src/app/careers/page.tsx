@@ -32,7 +32,7 @@ export default async function CareersPage() {
           </p>
 
           {count > 0 ? (
-            <ul className="mt-8 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-card shadow-sm">
+            <ul className="mt-8 divide-y divide-hairline overflow-hidden rounded-none border border-hairline bg-card shadow-sm">
               {openings.map((role) => (
                 <li key={role.id}>
                   <RoleRow role={role} />
@@ -40,7 +40,7 @@ export default async function CareersPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-8 rounded-2xl border border-dashed border-content/20 px-6 py-12 text-center text-content-soft">
+            <p className="mt-8 rounded-none border border-dashed border-content/20 px-6 py-12 text-center text-content-soft">
               Check back soon — new roles show up here as they open.
             </p>
           )}
@@ -97,7 +97,7 @@ function RoleRow({ role }: { role: JobOpening }) {
 function ApplyPill({ className }: { className: string }) {
   return (
     <span
-      className={`shrink-0 items-center rounded-full bg-saffron px-3.5 py-1.5 text-[13px] font-semibold text-paper transition-colors group-hover:bg-saffron-dark sm:px-4 sm:py-2 sm:text-sm ${className}`}
+      className={`shrink-0 items-center rounded-none bg-action px-3.5 py-1.5 text-[13px] font-semibold text-on-action transition-colors group-hover:bg-action-hover sm:px-4 sm:py-2 sm:text-sm ${className}`}
     >
       Apply now
     </span>

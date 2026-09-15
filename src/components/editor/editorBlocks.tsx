@@ -26,7 +26,7 @@ function BlockShell({
   return (
     <div
       contentEditable={false}
-      className={`group/block relative my-10 rounded-sm ${
+      className={`group/block relative my-10 rounded-none ${
         props.selected ? "ring-2 ring-saffron/40" : ""
       }`}
     >
@@ -111,7 +111,7 @@ export function ImageSlot({
           }`}
         >
           <span
-            className={`rounded-full px-4 py-2 font-mono text-xs ${
+            className={`rounded-none px-4 py-2 font-mono text-xs ${
               url
                 ? "bg-canvas text-content"
                 : "border border-hairline bg-canvas text-content-soft"
@@ -164,7 +164,7 @@ export function EditorImageBlock({ props }: { props: BlockRenderProps }) {
 
   const frame = value.fullBleed
     ? "h-[360px] w-full md:h-[560px]"
-    : "aspect-[3/2] rounded-lg";
+    : "aspect-[3/2] rounded-none";
 
   return (
     <BlockShell props={props}>
@@ -209,13 +209,13 @@ export function EditorImagePairBlock({ props }: { props: BlockRenderProps }) {
         <ImageSlot
           value={value.left}
           onChange={(left) => set({ left })}
-          frameClass="h-[300px] rounded-lg md:h-[460px]"
+          frameClass="h-[300px] rounded-none md:h-[460px]"
           sizeHint="portrait"
         />
         <ImageSlot
           value={value.right}
           onChange={(right) => set({ right })}
-          frameClass="h-[300px] rounded-lg md:h-[460px]"
+          frameClass="h-[300px] rounded-none md:h-[460px]"
           sizeHint="landscape"
         />
       </div>
@@ -234,7 +234,7 @@ export function EditorSocialEmbedBlock({ props }: { props: BlockRenderProps }) {
         {detectEmbed(url) ? (
           <SocialEmbed url={url} />
         ) : (
-          <div className="essay-placeholder flex h-40 items-center justify-center rounded-xl">
+          <div className="essay-placeholder flex h-40 items-center justify-center rounded-none">
             <span className="px-6 text-center font-mono text-xs text-content-soft/70">
               Paste a tweet (twitter.com / x.com) or Instagram post/reel link below
             </span>
@@ -268,7 +268,7 @@ export function EditorYoutubeBlock({ props }: { props: BlockRenderProps }) {
     <BlockShell props={props}>
       <div className="mx-auto max-w-[760px] px-5 md:px-8">
         {id ? (
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-ink">
+          <div className="relative aspect-video w-full overflow-hidden rounded-none bg-ink">
             <iframe
               className="absolute inset-0 h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${id}`}
@@ -277,7 +277,7 @@ export function EditorYoutubeBlock({ props }: { props: BlockRenderProps }) {
             />
           </div>
         ) : (
-          <div className="essay-placeholder flex aspect-video w-full items-center justify-center rounded-xl">
+          <div className="essay-placeholder flex aspect-video w-full items-center justify-center rounded-none">
             <span className="font-mono text-xs text-content-soft/70">
               Paste a YouTube link below
             </span>

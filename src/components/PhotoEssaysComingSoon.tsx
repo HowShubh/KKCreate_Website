@@ -24,7 +24,7 @@ export function PhotoEssaysComingSoon() {
         <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
           <Link
             href="/learn"
-            className="rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark"
+            className="rounded-none bg-action px-6 py-3 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
           >
             Explore courses
           </Link>

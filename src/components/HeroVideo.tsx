@@ -12,7 +12,7 @@ export function HeroVideo({
   poster,
   srcMp4,
   alt,
-  className = "relative aspect-[4/5] rounded-3xl bg-canvas-2 shadow-lg",
+  className = "relative aspect-[4/5] rounded-none bg-canvas-2 shadow-lg",
   grayscale = false,
   objectPosition = "center",
   overlays,

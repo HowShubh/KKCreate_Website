@@ -1,0 +1,10 @@
+/* Optional homepage-only palette. Disabling USE_CHARCOAL_HERO in page.tsx
+   restores the existing global palette and all original hero styling.
+   Local tokens also recolor the media fades, avoiding a teal cast on footage. */
+.charcoal {
+  --color-ink: #111111;
+  --color-paper: #f5f1eb;
+  --color-hairline: rgba(245, 241, 235, 0.14);
+  --color-saffron: #b4d13f;
+  --color-saffron-dark: #dbff4c;
+}

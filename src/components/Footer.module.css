@@ -1,0 +1,11 @@
+/* Optional footer experiment. The deep teal token remains in globals.css,
+   ready to restore by disabling MATCH_PAGE_BACKGROUND in Footer.tsx. */
+.matchTheme {
+  --color-paper: var(--color-content);
+  --color-action: var(--color-saffron);
+  --footer-wordmark: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-content) 22%, transparent),
+    color-mix(in srgb, var(--color-content) 1%, transparent)
+  );
+}

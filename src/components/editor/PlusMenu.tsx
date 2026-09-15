@@ -64,7 +64,7 @@ export function PlusMenu() {
         +
       </button>
       {open && (
-        <div className="absolute left-10 top-1/2 z-40 w-56 -translate-y-1/2 overflow-hidden rounded-xl border border-hairline bg-card shadow-xl">
+        <div className="absolute left-10 top-1/2 z-40 w-56 -translate-y-1/2 overflow-hidden rounded-none border border-hairline bg-card shadow-xl">
           {ITEMS.map((item) => (
             <button
               key={item.label}

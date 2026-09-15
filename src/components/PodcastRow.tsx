@@ -28,7 +28,7 @@ export function PodcastRow({
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="filmstrip-frame relative aspect-video overflow-hidden rounded-md">
+                <div className="filmstrip-frame relative aspect-video overflow-hidden rounded-none">
                   {ep.thumbnail && (
                     <Image
                       src={ep.thumbnail}
@@ -39,7 +39,7 @@ export function PodcastRow({
                     />
                   )}
                   {ep.duration && (
-                    <span className="absolute bottom-2 right-2 rounded bg-ink/80 px-1.5 py-0.5 text-[11px] font-semibold text-paper">
+                    <span className="absolute bottom-2 right-2 rounded-none bg-ink/80 px-1.5 py-0.5 text-[11px] font-semibold text-paper">
                       {ep.duration}
                     </span>
                   )}

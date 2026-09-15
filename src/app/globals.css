@@ -6,25 +6,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Fixed brand colors — identical in light & dark */
-  --color-ink: #14110f;
-  --color-ink-soft: #2a2521;
-  --color-paper: #faf6f0;
-  --color-paper-dim: #f0e9df;
-  --color-saffron: #e8622c;
-  --color-saffron-dark: #c44d1d;
-  --color-marigold: #f2a900;
-  --color-indigo-deep: #1e2a52;
-  --color-clay: #8a5a3c;
+  /* Potpie palette: deep teal, warm cream and lime. Legacy color names
+     remain compatible with existing content and Sanity tint choices. */
+  --color-action: #b4d13f;
+  --color-action-hover: #dbff4c;
+  --color-on-action: #022d2c;
+  --color-ink: #022d2c;
+  --color-ink-soft: #004542;
+  --color-paper: #efe6df;
+  --color-paper-dim: #e4dbd3;
+  --color-saffron: #486b0b;
+  --color-saffron-dark: #355008;
+  --color-marigold: #b4d13f;
+  --color-indigo-deep: #003f3d;
+  --color-clay: #646969;
 
   /* Semantic theme tokens — flip between light & dark (see :root.dark below) */
-  --color-canvas: #faf6f0;
-  --color-canvas-2: #f0e9df;
+  --color-canvas: #efe6df;
+  --color-canvas-2: #e4dbd3;
   --color-card: #ffffff;
-  --color-content: #14110f;
-  --color-content-soft: #2a2521;
-  --color-hairline: rgba(20, 17, 15, 0.1);
-  --color-feature: #14110f;
+  --color-content: #022d2c;
+  --color-content-soft: #004542;
+  --color-hairline: rgba(2, 45, 44, 0.1);
+  --color-feature: #022d2c;
+  --color-footer: #082321;
 
   /* Headings use the sans grotesque; serif is reserved for italic accents. */
   --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -37,13 +42,17 @@
 }
 
 :root.dark {
-  --color-canvas: #14110f;
-  --color-canvas-2: #1f1a16;
-  --color-card: #221d19;
-  --color-content: #f4eee4;
-  --color-content-soft: #b3a99c;
-  --color-hairline: rgba(244, 238, 228, 0.13);
-  --color-feature: #221d19;
+  --color-saffron: #b4d13f;
+  --color-saffron-dark: #dbff4c;
+  --color-clay: #a6afa9;
+  --color-canvas: #022d2c;
+  --color-canvas-2: #003533;
+  --color-card: #004542;
+  --color-content: #efe6df;
+  --color-content-soft: #a6afa9;
+  --color-hairline: rgba(239, 230, 223, 0.13);
+  --color-feature: #004542;
+  --color-footer: #082321;
 }
 
 html {
@@ -91,8 +100,8 @@ body:has(.editor-root) > footer {
     45deg,
     transparent 0,
     transparent 16px,
-    rgba(31, 26, 21, 0.05) 16px,
-    rgba(31, 26, 21, 0.05) 32px
+    rgba(2, 45, 44, 0.05) 16px,
+    rgba(2, 45, 44, 0.05) 32px
   );
 }
 :root.dark .essay-placeholder {
@@ -100,8 +109,8 @@ body:has(.editor-root) > footer {
     45deg,
     transparent 0,
     transparent 16px,
-    rgba(244, 238, 228, 0.05) 16px,
-    rgba(244, 238, 228, 0.05) 32px
+    rgba(239, 230, 223, 0.05) 16px,
+    rgba(239, 230, 223, 0.05) 32px
   );
 }
 
@@ -113,18 +122,18 @@ body:has(.editor-root) > footer {
     45deg,
     transparent 0,
     transparent 16px,
-    rgba(20, 17, 15, 0.06) 16px,
-    rgba(20, 17, 15, 0.06) 32px
+    rgba(2, 45, 44, 0.06) 16px,
+    rgba(2, 45, 44, 0.06) 32px
   );
 }
 :root.dark .filmstrip-frame {
-  background-color: rgba(250, 246, 240, 0.03);
+  background-color: rgba(239, 230, 223, 0.03);
   background-image: repeating-linear-gradient(
     45deg,
     transparent 0,
     transparent 16px,
-    rgba(250, 246, 240, 0.05) 16px,
-    rgba(250, 246, 240, 0.05) 32px
+    rgba(239, 230, 223, 0.05) 16px,
+    rgba(239, 230, 223, 0.05) 32px
   );
 }
 
@@ -166,10 +175,10 @@ body:has(.editor-root) > footer {
 @keyframes cta-halo {
   0%,
   100% {
-    box-shadow: 0 0 10px 1px rgba(232, 98, 44, 0.35);
+    box-shadow: 0 0 10px 1px rgba(180, 209, 63, 0.35);
   }
   50% {
-    box-shadow: 0 0 20px 5px rgba(232, 98, 44, 0.6);
+    box-shadow: 0 0 20px 5px rgba(180, 209, 63, 0.6);
   }
 }
 @keyframes cta-sweep {
@@ -257,14 +266,15 @@ body:has(.editor-root) > footer {
    stronger wash used for the icon tile, tag and corner blob (--tint-2), and
    the accent for icon, tag text and the Register pill (--accent). Light values
    first; :root.dark swaps in muted, deep versions of the same hue. */
-.tint-indigo  { --tint: #eceefb; --tint-2: #d8dcf8; --accent: #4552c4; }
-.tint-saffron { --tint: #fdece3; --tint-2: #f9d7c4; --accent: #c44d1d; }
-.tint-pink    { --tint: #fbe8f1; --tint-2: #f6d0e3; --accent: #b93478; }
-.tint-green   { --tint: #e8f4ec; --tint-2: #cfe8d8; --accent: #2b8a57; }
-.tint-amber   { --tint: #fbf2dc; --tint-2: #f5e3b6; --accent: #a8761a; }
+/* Existing CMS choices share the reference palette in tonal variations. */
+.tint-indigo  { --tint: #ebf4f4; --tint-2: #cddddd; --accent: #004542; }
+.tint-saffron { --tint: #edf2d5; --tint-2: #dce7a5; --accent: #486b0b; }
+.tint-pink    { --tint: #efe6df; --tint-2: #e0d2c7; --accent: #004542; }
+.tint-green   { --tint: #e2ece5; --tint-2: #c5d9cc; --accent: #004e4d; }
+.tint-amber   { --tint: #f0eddc; --tint-2: #e4dfbb; --accent: #486b0b; }
 
-:root.dark .tint-indigo  { --tint: #1f2449; --tint-2: #343b7c; --accent: #aeb7ff; }
-:root.dark .tint-saffron { --tint: #3c2417; --tint-2: #5a3522; --accent: #ffab78; }
-:root.dark .tint-pink    { --tint: #3b1f30; --tint-2: #5b2f4b; --accent: #ffa3d2; }
-:root.dark .tint-green   { --tint: #1b3326; --tint-2: #2c5039; --accent: #93e2b2; }
-:root.dark .tint-amber   { --tint: #382f17; --tint-2: #584a2a; --accent: #f5c95e; }
+:root.dark .tint-indigo  { --tint: #003533; --tint-2: #004542; --accent: #b4d13f; }
+:root.dark .tint-saffron { --tint: #173e2b; --tint-2: #2c5230; --accent: #dbff4c; }
+:root.dark .tint-pink    { --tint: #153e38; --tint-2: #2b5147; --accent: #efe6df; }
+:root.dark .tint-green   { --tint: #003f3d; --tint-2: #00514e; --accent: #b4d13f; }
+:root.dark .tint-amber   { --tint: #303e29; --tint-2: #495331; --accent: #dbff4c; }

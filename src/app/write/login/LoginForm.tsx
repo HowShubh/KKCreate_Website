@@ -33,13 +33,13 @@ export function LoginForm() {
         onChange={(e) => setPassword(e.target.value)}
         placeholder="Team password"
         autoFocus
-        className="w-full rounded-full border border-hairline bg-card px-5 py-3 text-content outline-none focus:border-saffron"
+        className="w-full rounded-none border border-hairline bg-card px-5 py-3 text-content outline-none focus:border-saffron"
       />
       {error && <p className="mt-3 text-center text-sm text-red-500">{error}</p>}
       <button
         type="submit"
         disabled={busy || !password}
-        className="mt-4 w-full rounded-full bg-saffron px-5 py-3 font-semibold text-paper transition-colors hover:bg-saffron-dark disabled:opacity-50"
+        className="mt-4 w-full rounded-none bg-action px-5 py-3 font-semibold text-on-action transition-colors hover:bg-action-hover disabled:opacity-50"
       >
         {busy ? "Signing in…" : "Open the editor"}
       </button>

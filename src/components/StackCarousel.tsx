@@ -149,7 +149,7 @@ export function StackCarousel({
               }
             >
               <span
-                className={`relative block ${cfg.aspect} w-full overflow-hidden rounded-2xl border border-content/15 shadow-xl shadow-ink/40 transition-[transform,opacity] duration-300 ease-out will-change-transform`}
+                className={`relative block ${cfg.aspect} w-full overflow-hidden rounded-none border border-content/15 shadow-xl shadow-ink/40 transition-[transform,opacity] duration-300 ease-out will-change-transform`}
                 style={{
                   transform: `rotate(${rot}deg) scale(${scale})`,
                   opacity,

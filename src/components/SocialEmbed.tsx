@@ -90,7 +90,7 @@ export function SocialEmbed({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="block truncate rounded-xl border border-hairline bg-card px-5 py-4 text-sm text-saffron underline underline-offset-4"
+      className="block truncate rounded-none border border-hairline bg-card px-5 py-4 text-sm text-saffron underline underline-offset-4"
     >
       {url}
     </a>

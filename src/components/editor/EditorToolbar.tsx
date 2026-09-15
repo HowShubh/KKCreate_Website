@@ -58,7 +58,7 @@ export function EditorToolbar() {
       style={{ top: rect.top, left: rect.left }}
       onMouseDown={(e) => e.preventDefault()}
     >
-      <div className="flex items-center overflow-hidden rounded-lg bg-ink shadow-xl">
+      <div className="flex items-center overflow-hidden rounded-none bg-ink shadow-xl">
         {linkDraft === null ? (
           <>
             <button

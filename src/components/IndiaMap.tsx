@@ -224,7 +224,7 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
               if (unpinning) setHoverId(null);
             }}
             className={`map-pin absolute z-10 flex h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-transform hover:scale-125 sm:h-5 sm:w-5 ${
-              isActive ? "bg-saffron" : "bg-content"
+              isActive ? "bg-action" : "bg-content"
             }`}
             style={{
               left: `calc(${(p.x / INDIA_MAP_W) * 100}% + ${dx.toFixed(1)}px)`,
@@ -242,7 +242,7 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
         <div
           onMouseEnter={() => keepHover(active.id)}
           onMouseLeave={dropHover}
-          className="absolute z-20 w-56 overflow-hidden rounded-xl border border-hairline bg-card shadow-2xl sm:w-64"
+          className="absolute z-20 w-56 overflow-hidden rounded-none border border-hairline bg-card shadow-2xl sm:w-64"
           style={{
             left: `calc(${(active.x / INDIA_MAP_W) * 100}% + ${(offsets[active.id]?.[0] ?? 0).toFixed(1)}px)`,
             top: `calc(${(active.y / INDIA_MAP_H) * 100}% + ${(offsets[active.id]?.[1] ?? 0).toFixed(1)}px)`,

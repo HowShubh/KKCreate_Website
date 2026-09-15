@@ -26,17 +26,17 @@ export function TestimonialsShowcase() {
       </div>
 
       {/* Featured testimonial */}
-      <div className="mt-12 overflow-hidden rounded-3xl bg-saffron text-paper">
+      <div className="mt-12 overflow-hidden rounded-none bg-action text-on-action">
         <div className="grid items-stretch gap-0 md:grid-cols-[1.5fr_1fr]">
           <div className="order-2 p-8 md:order-1 md:p-10">
             <h3 className="font-display text-2xl font-bold md:text-3xl">
               {FEATURED_TESTIMONIAL.stat}
             </h3>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/90">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-on-action/90">
               {FEATURED_TESTIMONIAL.quote}
             </p>
             <p className="mt-6 font-semibold">{FEATURED_TESTIMONIAL.name}</p>
-            <p className="text-sm text-paper/70">{FEATURED_TESTIMONIAL.role}</p>
+            <p className="text-sm text-on-action/70">{FEATURED_TESTIMONIAL.role}</p>
           </div>
           <div className="relative order-1 min-h-[240px] w-full md:order-2 md:min-h-[340px]">
             <Image
@@ -47,7 +47,7 @@ export function TestimonialsShowcase() {
               className="object-cover object-top"
             />
             {/* Feather the image into the card colour on its inner edge */}
-            <div className="absolute inset-0 bg-gradient-to-t from-saffron via-transparent to-transparent md:bg-gradient-to-l md:from-transparent md:via-transparent md:to-saffron" />
+            <div className="absolute inset-0 bg-gradient-to-t from-action via-transparent to-transparent md:bg-gradient-to-l md:from-transparent md:via-transparent md:to-action" />
           </div>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function TestimonialsShowcase() {
           ))}
         </div>
 
-        <div className="relative flex flex-col overflow-hidden rounded-3xl bg-ink p-8 text-paper md:p-10">
+        <div className="relative flex flex-col overflow-hidden rounded-none bg-ink p-8 text-paper md:p-10">
           <p className="font-display text-xl font-bold leading-snug md:text-2xl">
             {textQuote.quote}
           </p>
@@ -84,7 +84,7 @@ function VideoCard({ v }: { v: VideoTestimonial }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Play ${v.name} testimonial`}
-        className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-ink"
+        className="group relative block aspect-[3/4] w-full overflow-hidden rounded-none bg-ink"
       >
         <Image
           src={v.thumbnail}
@@ -143,7 +143,7 @@ function VideoModal({
         type="button"
         onClick={onClose}
         aria-label="Close video"
-        className="fixed right-4 top-4 z-[101] flex h-11 w-11 items-center justify-center rounded-full bg-paper/15 text-paper backdrop-blur transition-colors hover:bg-saffron"
+        className="fixed right-4 top-4 z-[101] flex h-11 w-11 items-center justify-center rounded-full bg-paper/15 text-paper backdrop-blur transition-colors hover:bg-action hover:text-on-action"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden>
           <path
@@ -160,7 +160,7 @@ function VideoModal({
         className="relative w-full max-w-4xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-ink shadow-2xl">
+        <div className="relative aspect-video w-full overflow-hidden rounded-none bg-ink shadow-2xl">
           <iframe
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1`}

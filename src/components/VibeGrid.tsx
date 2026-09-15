@@ -47,7 +47,7 @@ export function VibeGrid({ photos }: { photos: readonly VibeFrame[] }) {
         return (
           <div
             key={i}
-            className={`group relative overflow-hidden rounded-2xl bg-canvas-2 ${span}`}
+            className={`group relative overflow-hidden rounded-none bg-canvas-2 ${span}`}
           >
             {photo.video ? (
               <video

@@ -3,10 +3,8 @@ import { getFlagship } from "@/lib/catalog";
 import { withUtm } from "@/lib/utm";
 import { tintClass } from "@/components/catalogVisuals";
 
-// The flagship course as a wide, short catalog card: same tint, tag and pill
-// as the small cards below it, plus a photo and two pointers. Kept lean on
-// purpose — price and the know-more link live on the enrolment page.
-// Renders edge to edge in its parent; callers wrap it in a container.
+// Featured course panel: the catalog border and type hierarchy, paired with
+// a large photograph. The shared component appears on Home, Learn and Catalog.
 
 // Pointers are often written with a leading emoji in Sanity; when one is
 // there it becomes the bullet instead of doubling up with the accent dot.
@@ -24,29 +22,24 @@ export async function FlagshipBlock() {
   const item = await getFlagship();
   return (
     <div
-      className={`${tintClass(item)} relative isolate overflow-hidden rounded-2xl bg-(--tint) text-content shadow-sm`}
+      className={`${tintClass(item)} overflow-hidden border border-content/15 bg-card text-content`}
     >
-      {/* Blob — same corner shape as the small cards */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -left-24 -top-28 -z-10 h-80 w-80 rounded-full bg-(--tint-2) opacity-80"
-      />
-
-      <div className="grid items-stretch md:grid-cols-[3fr_2fr]">
-        <div className="flex flex-col justify-center p-4 sm:p-5 lg:px-8">
+      <div className="grid items-stretch md:grid-cols-[1.1fr_1fr]">
+        <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
           <div>
-            <span className="inline-block rounded-full bg-(--tint-2) px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-(--accent)">
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-saffron sm:text-xs">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-saffron" />
               Flagship course
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-balance md:text-[1.75rem]">
+          <h3 className="mt-5 max-w-lg font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl lg:text-[42px]">
             {item.title}
           </h3>
 
-          <ul className="mt-3 space-y-1.5">
+          <ul className="mt-6 space-y-3 border-t border-content/10 pt-5">
             {item.pointers.slice(0, 2).map(splitMark).map(({ icon, text }) => (
-              <li key={text} className="flex gap-2.5 text-sm text-content-soft md:text-[15px]">
+              <li key={text} className="flex gap-3 text-sm text-content-soft md:text-[15px]">
                 {icon ? (
                   <span aria-hidden className="w-5 shrink-0 text-center leading-snug">
                     {icon}
@@ -62,17 +55,17 @@ export async function FlagshipBlock() {
             ))}
           </ul>
 
-          <div className="mt-5">
+          <div className="mt-8">
             <a
               href={withUtm(item.enrollUrl, { campaign: "flagship" })}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-(--accent) shadow-sm transition-colors hover:bg-(--accent) hover:text-paper dark:bg-paper/10 dark:hover:bg-(--accent)"
+              className="group inline-flex min-h-12 w-full items-center justify-between gap-8 bg-action px-5 py-3 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saffron sm:w-auto"
             >
               Enroll Now
               <span
                 aria-hidden
-                className="transition-transform group-hover:translate-x-0.5"
+                className="text-xl leading-none transition-transform group-hover:translate-x-1 motion-reduce:transform-none"
               >
                 →
               </span>
@@ -80,9 +73,8 @@ export async function FlagshipBlock() {
           </div>
         </div>
 
-        {/* Photo — first on phones, beside the copy from md up; inset so it
-            sits inside the tint like a photo card. */}
-        <div className="relative order-first m-2.5 min-h-40 overflow-hidden rounded-xl md:order-none md:m-3 md:min-h-full">
+        {/* Full-bleed photo, separated from the copy by a single rule. */}
+        <div className="relative order-first aspect-[16/10] overflow-hidden border-b border-content/15 bg-canvas-2 md:order-none md:aspect-auto md:min-h-[360px] md:border-b-0 md:border-l">
           <Image
             src={item.thumbnail}
             alt={item.title}

@@ -1,0 +1,22 @@
+/* Reversible dark-mode-only experiment. The underlying teal palette remains
+   in globals.css. Toggle USE_WARM_BLACK_DARK_THEME in layout.tsx to restore it.
+   These are the original warm black surfaces from before the Potpie palette. */
+:root.dark[data-dark-palette="warm-black"] {
+  --color-canvas: #14110f;
+  --color-canvas-2: #1f1a16;
+  --color-card: #221d19;
+  --color-feature: #221d19;
+  --color-ink: #14110f;
+  --color-ink-soft: #2a2521;
+  --color-indigo-deep: #221d19;
+  --color-on-action: #14110f;
+}
+
+/* Keep icon surfaces in the same neutral family while retaining their lime
+   or cream accents and the CMS-selected category identity. */
+:root.dark[data-dark-palette="warm-black"] :is(
+  .tint-indigo, .tint-saffron, .tint-pink, .tint-green, .tint-amber
+) {
+  --tint: #1f1a16;
+  --tint-2: #2a2521;
+}

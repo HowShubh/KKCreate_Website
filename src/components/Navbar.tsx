@@ -42,7 +42,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             href="/catalog"
-            className="cta-shine rounded-full bg-saffron px-5 py-2 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark"
+            className="cta-shine rounded-none bg-action px-5 py-2 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
           >
             Explore Courses
           </Link>
@@ -54,7 +54,7 @@ export function Navbar() {
           <Link
             href="/catalog"
             onClick={() => setOpen(false)}
-            className="cta-shine shrink-0 rounded-full bg-saffron px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-saffron-dark"
+            className="cta-shine shrink-0 rounded-none bg-action px-4 py-2 text-xs font-semibold text-on-action transition-colors hover:bg-action-hover"
           >
             Explore Courses
           </Link>
@@ -63,7 +63,7 @@ export function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-content"
+            className="flex h-10 w-10 items-center justify-center rounded-none text-content"
           >
             <div className="space-y-1.5">
               <span

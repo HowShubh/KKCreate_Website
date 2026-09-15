@@ -81,7 +81,7 @@ export function EssayArticle({
             {essay.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-saffron/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-saffron"
+                className="rounded-none border border-saffron/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-saffron"
               >
                 {tag}
               </li>
@@ -89,7 +89,7 @@ export function EssayArticle({
           </ul>
         )}
 
-        <div className="mt-7 flex flex-wrap items-center gap-4 rounded-[10px] bg-canvas-2 p-6">
+        <div className="mt-7 flex flex-wrap items-center gap-4 rounded-none bg-canvas-2 p-6">
           <Avatar author={essay.author} size={56} />
           <div className="min-w-0 flex-1 basis-52">
             <div className="font-semibold text-content">{essay.author.name}</div>
@@ -104,7 +104,7 @@ export function EssayArticle({
               href={essay.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-saffron px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark"
+              className="rounded-none bg-action px-5 py-2.5 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
             >
               Watch the video
             </a>
@@ -242,7 +242,7 @@ function Block({
           <EssayPhoto
             image={block.image}
             sizes="(max-width: 1000px) 100vw, 1000px"
-            className="aspect-[3/2] rounded-lg"
+            className="aspect-[3/2] rounded-none"
           />
           {block.image.caption && <Caption center>{block.image.caption}</Caption>}
         </figure>
@@ -279,7 +279,7 @@ function PairFigure({ image }: { image: EssayImage }) {
       <EssayPhoto
         image={image}
         sizes="(max-width: 768px) 100vw, 40vw"
-        className="h-[300px] rounded-lg md:h-[460px]"
+        className="h-[300px] rounded-none md:h-[460px]"
       />
       {image.caption && <Caption>{image.caption}</Caption>}
     </figure>
@@ -361,7 +361,7 @@ function ReadNextCard({ essay }: { essay: PhotoEssay }) {
       <EssayPhoto
         image={essay.cover}
         sizes="(max-width: 640px) 100vw, 50vw"
-        className="h-[220px] rounded-lg md:h-[260px]"
+        className="h-[220px] rounded-none md:h-[260px]"
       />
       <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-saffron">
         {essay.location}

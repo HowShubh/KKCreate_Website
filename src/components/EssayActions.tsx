@@ -41,7 +41,7 @@ export function EssayActions({ title }: { slug?: string; title: string }) {
     <button
       type="button"
       onClick={share}
-      className="rounded-full border border-hairline px-4 py-1.5 text-[13px] font-medium text-content transition-colors hover:border-saffron hover:text-saffron"
+      className="rounded-none border border-hairline px-4 py-1.5 text-[13px] font-medium text-content transition-colors hover:border-saffron hover:text-saffron"
     >
       {copied ? "Link copied" : "Share"}
     </button>

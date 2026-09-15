@@ -24,7 +24,7 @@ export default async function WriteLoginPage() {
         {configured ? (
           <LoginForm />
         ) : (
-          <p className="mt-6 rounded-xl border border-hairline bg-card p-5 text-sm leading-relaxed text-content-soft">
+          <p className="mt-6 rounded-none border border-hairline bg-card p-5 text-sm leading-relaxed text-content-soft">
             The editor isn&rsquo;t set up yet — add <code>EDITOR_PASSWORD</code>{" "}
             (and <code>SANITY_API_WRITE_TOKEN</code>) to the server&rsquo;s
             environment, then reload this page.

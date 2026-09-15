@@ -91,9 +91,9 @@ export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
                     setTopic(t);
                     setPage(1);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-none border px-4 py-2 text-sm font-semibold transition-colors ${
                     on
-                      ? "border-saffron bg-saffron text-paper shadow-sm"
+                      ? "border-saffron bg-action text-on-action shadow-sm"
                       : "border-content/15 bg-card text-content-soft hover:border-content/40"
                   }`}
                 >
@@ -167,7 +167,7 @@ export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
                 onClick={() => setPage(n)}
                 className={`h-10 w-10 rounded-full text-sm font-semibold transition-colors ${
                   page === n
-                    ? "bg-saffron text-paper"
+                    ? "bg-action text-on-action"
                     : "border border-content/15 text-content-soft hover:border-content/40"
                 }`}
               >
@@ -223,7 +223,7 @@ function Dropdown<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 rounded-full border border-content/15 bg-card px-4 py-2 text-sm font-medium text-content-soft transition-colors hover:border-content/40"
+        className="inline-flex items-center gap-1.5 rounded-none border border-content/15 bg-card px-4 py-2 text-sm font-medium text-content-soft transition-colors hover:border-content/40"
       >
         <span className="text-content-soft/70">{label}</span>
         <span className="text-content">·</span>
@@ -234,7 +234,7 @@ function Dropdown<T extends string>({
       {open && (
         <div
           role="listbox"
-          className="absolute left-1/2 z-30 mt-2 min-w-[12rem] -translate-x-1/2 rounded-xl border border-hairline bg-card p-1 shadow-lg"
+          className="absolute left-1/2 z-30 mt-2 min-w-[12rem] -translate-x-1/2 rounded-none border border-hairline bg-card p-1 shadow-lg"
         >
           {options.map((opt) => {
             const active = opt.value === value;
@@ -248,7 +248,7 @@ function Dropdown<T extends string>({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                className={`flex w-full items-center justify-between gap-3 rounded-none px-3 py-2 text-left text-sm transition-colors ${
                   active
                     ? "bg-saffron/10 font-semibold text-saffron-dark"
                     : "text-content-soft hover:bg-content/5"

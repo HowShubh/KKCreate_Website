@@ -1,3 +1,4 @@
+import styles from "./Footer.module.css";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { SocialIcon } from "@/components/SocialIcon";
@@ -5,13 +6,16 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { SITE, NAV_LINKS } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 
+// Set to false to restore the previous deep teal footer in both themes.
+const MATCH_PAGE_BACKGROUND = true;
+
 export async function Footer() {
   const { platforms, contacts } = await getSiteSettings();
   return (
-    <footer className="mt-24 overflow-hidden rounded-t-[2.5rem] bg-feature text-paper">
+    <footer className={`mt-24 overflow-hidden rounded-none text-paper ${MATCH_PAGE_BACKGROUND ? `bg-transparent ${styles.matchTheme}` : "bg-footer"}`}>
       <div className="container-page grid gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Logo onDark />
+          <Logo onDark={!MATCH_PAGE_BACKGROUND} />
           <p className="mt-4 max-w-xs font-display text-lg leading-snug text-paper/80">
             {SITE.motto}
           </p>
@@ -23,7 +27,7 @@ export async function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={p.name}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/25 text-paper/80 transition-colors hover:border-saffron hover:text-saffron"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/25 text-paper/80 transition-colors hover:border-saffron hover:text-action"
               >
                 <SocialIcon name={p.icon} className="h-[18px] w-[18px]" />
               </a>
@@ -40,7 +44,7 @@ export async function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-paper/80 transition-colors hover:text-saffron"
+                  className="text-paper/80 transition-colors hover:text-action"
                 >
                   {link.label}
                 </Link>
@@ -68,7 +72,7 @@ export async function Footer() {
               <span className="block text-sm text-paper/50">Careers</span>
               <Link
                 href="/careers"
-                className="font-medium text-paper transition-colors hover:text-saffron"
+                className="font-medium text-paper transition-colors hover:text-action"
               >
                 See open roles <span aria-hidden>→</span>
               </Link>
@@ -91,7 +95,7 @@ export async function Footer() {
           className="select-none whitespace-nowrap text-center font-display text-[22vw] font-extrabold leading-[0.8] tracking-tighter text-transparent"
           style={{
             backgroundImage:
-              "linear-gradient(to bottom, rgba(250,246,240,0.22), rgba(250,246,240,0.01))",
+              "var(--footer-wordmark, linear-gradient(to bottom, rgba(250,246,240,0.22), rgba(250,246,240,0.01)))",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
           }}

@@ -65,7 +65,7 @@ export default async function PhotoEssaysPage({
               {latest && (
                 <Link
                   href={`/photo-essays/${latest.slug}`}
-                  className="rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark"
+                  className="rounded-none bg-action px-6 py-3 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
                 >
                   Start reading
                 </Link>
@@ -125,7 +125,7 @@ function HeroStack({ essays }: { essays: PhotoEssay[] }) {
           <EssayPhoto
             image={b.cover}
             sizes="20vw"
-            className="aspect-[4/3] rounded-md"
+            className="aspect-[4/3] rounded-none"
           />
         </div>
       )}
@@ -134,7 +134,7 @@ function HeroStack({ essays }: { essays: PhotoEssay[] }) {
           <EssayPhoto
             image={a.cover}
             sizes="30vw"
-            className="aspect-[4/3] rounded-md"
+            className="aspect-[4/3] rounded-none"
           />
         </div>
       )}
@@ -143,7 +143,7 @@ function HeroStack({ essays }: { essays: PhotoEssay[] }) {
           <EssayPhoto
             image={c.cover}
             sizes="25vw"
-            className="aspect-[4/3] rounded-md"
+            className="aspect-[4/3] rounded-none"
           />
         </div>
       )}
@@ -179,7 +179,7 @@ function EssayRow({ essay }: { essay: PhotoEssay }) {
       <EssayPhoto
         image={essay.cover}
         sizes="(max-width: 640px) 100vw, 220px"
-        className="aspect-[16/10] w-full rounded-md sm:w-[220px]"
+        className="aspect-[16/10] w-full rounded-none sm:w-[220px]"
       />
     </Link>
   );

@@ -23,7 +23,7 @@ export default async function WriteHomePage() {
           Your essays
         </h1>
         {!sanityWriteClient && (
-          <p className="mt-6 rounded-xl border border-saffron/30 bg-saffron/10 p-5 text-sm leading-relaxed text-saffron-dark">
+          <p className="mt-6 rounded-none border border-saffron/30 bg-saffron/10 p-5 text-sm leading-relaxed text-saffron-dark">
             Writing is read-only right now: add <code>SANITY_API_WRITE_TOKEN</code>{" "}
             (an Editor-role token from sanity.io/manage → API → Tokens) to the
             server&rsquo;s environment to enable saving.

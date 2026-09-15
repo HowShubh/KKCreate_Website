@@ -1,3 +1,4 @@
+import heroStyles from "./hero-experiment.module.css";
 import { Section, SectionHeading } from "@/components/Section";
 import { VibeGrid } from "@/components/VibeGrid";
 import { Catalog } from "@/components/Catalog";
@@ -17,6 +18,9 @@ import { getCatalogItems } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/settings";
 import { getFilmedPlaces } from "@/lib/filmedPlaces";
 import { getBrands } from "@/lib/brands";
+
+// Set to false to restore the previous teal hero exactly.
+const USE_CHARCOAL_HERO = true;
 
 export default async function HomePage() {
   const catalogItems = await getCatalogItems();
@@ -42,7 +46,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero — video anchored to the right, solid panel on the left */}
-      <section className="relative isolate overflow-hidden border-b border-hairline bg-ink">
+      <section className={`relative isolate overflow-hidden border-b border-hairline bg-ink ${USE_CHARCOAL_HERO ? heroStyles.charcoal : ""}`}>
         <HeroVideo
           poster="/hero-poster.jpg"
           srcMp4="/hero.mp4"
@@ -295,7 +299,7 @@ function ContactCard({
 }) {
   // h-full keeps the three cards squared up when their blurbs wrap differently.
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-hairline bg-card p-7 shadow-sm">
+    <div className="flex h-full flex-col rounded-none border border-hairline bg-card p-7 shadow-sm">
       <h3 className="font-display text-xl font-semibold text-content">{title}</h3>
       <p className="mt-2 flex-1 text-content-soft">{text}</p>
       <a

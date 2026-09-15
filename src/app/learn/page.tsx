@@ -57,7 +57,7 @@ export default async function LearnPage() {
           <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
             <a
               href="/catalog"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-7 py-3.5 text-base font-semibold text-paper transition-colors hover:bg-saffron-dark"
+              className="inline-flex items-center justify-center gap-2 rounded-none bg-action px-7 py-3.5 text-base font-semibold text-on-action transition-colors hover:bg-action-hover"
             >
               Explore courses <span aria-hidden>→</span>
             </a>
@@ -65,7 +65,7 @@ export default async function LearnPage() {
               href={formats.podcast.linkUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-content/25 px-7 py-3.5 text-base font-semibold text-content transition-colors hover:border-content/50 hover:bg-content/5"
+              className="inline-flex items-center justify-center rounded-none border border-content/25 px-7 py-3.5 text-base font-semibold text-content transition-colors hover:border-content/50 hover:bg-content/5"
             >
               Creators Podcast
             </a>
@@ -89,7 +89,7 @@ export default async function LearnPage() {
                 <li
                   key={i}
                   aria-hidden={isDuplicate}
-                  className="filmstrip-frame relative h-40 w-[260px] shrink-0 overflow-hidden rounded-xl border border-content/10 md:h-44 md:w-[320px]"
+                  className="filmstrip-frame relative h-40 w-[260px] shrink-0 overflow-hidden rounded-none border border-content/10 md:h-44 md:w-[320px]"
                 >
                   <Image
                     src={frame.src}

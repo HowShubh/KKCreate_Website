@@ -48,7 +48,7 @@ export function EssayList() {
         type="button"
         onClick={newEssay}
         disabled={creating}
-        className="rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark disabled:opacity-50"
+        className="rounded-none bg-action px-6 py-3 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover disabled:opacity-50"
       >
         {creating ? "Creating…" : "＋ New essay"}
       </button>
@@ -81,7 +81,7 @@ export function EssayList() {
                 </span>
               </span>
               <span
-                className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${
+                className={`shrink-0 rounded-none border px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${
                   essay.status === "draft"
                     ? "border-hairline text-content-soft/70"
                     : essay.status === "published"
