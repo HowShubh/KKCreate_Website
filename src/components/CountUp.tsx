@@ -30,6 +30,9 @@ export function CountUp({
     if (!el) return;
 
     const target = parseFloat(match[1].replace(/,/g, ""));
+    // A small whole number ("6B") would tick 0, 1, 2… — animate it with one
+    // decimal and snap to the whole number on the last frame.
+    const animDecimals = decimals === 0 && target < 20 ? 1 : decimals;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDisplay(format(target, decimals, suffix));
@@ -44,7 +47,11 @@ export function CountUp({
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
-        setDisplay(format(target * eased, decimals, suffix));
+        setDisplay(
+          t < 1
+            ? format(target * eased, animDecimals, suffix)
+            : format(target, decimals, suffix),
+        );
         if (t < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);

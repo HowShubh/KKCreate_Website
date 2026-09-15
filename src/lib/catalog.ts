@@ -1,4 +1,4 @@
-import { CATALOG, FLAGSHIP, type CatalogItem } from "@/lib/content";
+import { CATALOG, FLAGSHIP, type CatalogItem, type Flagship } from "@/lib/content";
 import { sanityClient } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
 
@@ -6,7 +6,6 @@ import { urlForImage } from "@/sanity/image";
 // reads published documents; otherwise it returns the static content in
 // content.ts. This is the ONLY file a future backend swap needs to touch.
 
-type Flagship = typeof FLAGSHIP;
 
 // Raw Sanity document shape (loose — mapped into CatalogItem below).
 type CatalogDoc = {
@@ -14,22 +13,22 @@ type CatalogDoc = {
   title: string;
   type: CatalogItem["type"];
   topic: CatalogItem["topic"];
-  description?: string;
+  icon?: CatalogItem["icon"];
+  cardColor?: CatalogItem["cardColor"];
   priceAmount?: number;
   duration?: string;
   rating?: number;
   enrolled?: string;
   newlyLaunched?: boolean;
   flagship?: boolean;
-  flagshipKicker?: string;
   flagshipPointers?: string[];
   enrollUrl?: string;
   knowMoreUrl?: string;
   image?: Parameters<typeof urlForImage>[0];
 };
 
-const FIELDS = `_id, title, type, topic, description, priceAmount, duration,
-  rating, enrolled, newlyLaunched, flagship, flagshipKicker, flagshipPointers,
+const FIELDS = `_id, title, type, topic, icon, cardColor, priceAmount, duration,
+  rating, enrolled, newlyLaunched, flagship, flagshipPointers,
   enrollUrl, knowMoreUrl, image`;
 
 // Baseline order: the legacy per-item `order` number. The field is gone from
@@ -56,7 +55,8 @@ function mapItem(doc: CatalogDoc): CatalogItem {
     thumbnail: doc.image
       ? urlForImage(doc.image).width(1200).height(1200).url()
       : "",
-    description: doc.description ?? "",
+    icon: doc.icon || undefined,
+    cardColor: doc.cardColor || undefined,
     price: formatPrice(doc.priceAmount),
     duration: doc.duration ?? "",
     rating: doc.rating ?? 0,
@@ -103,7 +103,9 @@ export async function getFlagship(): Promise<Flagship> {
     return {
       id: doc._id,
       title: doc.title,
-      kicker: doc.flagshipKicker ?? "Flagship Course",
+      topic: doc.topic,
+      icon: doc.icon || undefined,
+      cardColor: doc.cardColor || undefined,
       pointers: doc.flagshipPointers ?? [],
       price: formatPrice(doc.priceAmount),
       thumbnail: doc.image

@@ -251,3 +251,20 @@ body:has(.editor-root) > footer {
     animation: none;
   }
 }
+
+/* Catalog card tints. An editor picks one per item in Sanity (or the site
+   falls back to the item's topic). Each sets the card wash (--tint), the
+   stronger wash used for the icon tile, tag and corner blob (--tint-2), and
+   the accent for icon, tag text and the Register pill (--accent). Light values
+   first; :root.dark swaps in muted, deep versions of the same hue. */
+.tint-indigo  { --tint: #eceefb; --tint-2: #d8dcf8; --accent: #4552c4; }
+.tint-saffron { --tint: #fdece3; --tint-2: #f9d7c4; --accent: #c44d1d; }
+.tint-pink    { --tint: #fbe8f1; --tint-2: #f6d0e3; --accent: #b93478; }
+.tint-green   { --tint: #e8f4ec; --tint-2: #cfe8d8; --accent: #2b8a57; }
+.tint-amber   { --tint: #fbf2dc; --tint-2: #f5e3b6; --accent: #a8761a; }
+
+:root.dark .tint-indigo  { --tint: #1f2449; --tint-2: #343b7c; --accent: #aeb7ff; }
+:root.dark .tint-saffron { --tint: #3c2417; --tint-2: #5a3522; --accent: #ffab78; }
+:root.dark .tint-pink    { --tint: #3b1f30; --tint-2: #5b2f4b; --accent: #ffa3d2; }
+:root.dark .tint-green   { --tint: #1b3326; --tint-2: #2c5039; --accent: #93e2b2; }
+:root.dark .tint-amber   { --tint: #382f17; --tint-2: #584a2a; --accent: #f5c95e; }

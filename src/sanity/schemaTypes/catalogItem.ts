@@ -31,7 +31,40 @@ export const catalogItem = defineType({
       },
       validation: (r) => r.required(),
     }),
-    defineField({ name: "description", type: "text", rows: 3 }),
+    defineField({
+      name: "icon",
+      type: "string",
+      description:
+        "The glyph on the catalog card, in place of a photo. Leave empty and the site picks one from the title.",
+      options: {
+        list: [
+          { title: "Camera — content creation", value: "camera" },
+          { title: "Scissors — editing", value: "scissors" },
+          { title: "Sparkles — AI", value: "sparkles" },
+          { title: "Play button — YouTube", value: "play" },
+          { title: "Coins — money", value: "coins" },
+          { title: "Pen — writing", value: "pen" },
+        ],
+        layout: "dropdown",
+      },
+    }),
+    defineField({
+      name: "cardColor",
+      title: "Card colour",
+      type: "string",
+      description:
+        "The card's tint on the catalog. Leave empty and it follows the topic (AI → indigo, YouTube → saffron, Instagram → pink, Money → green, Writing → amber).",
+      options: {
+        list: [
+          { title: "Indigo", value: "indigo" },
+          { title: "Saffron", value: "saffron" },
+          { title: "Pink", value: "pink" },
+          { title: "Green", value: "green" },
+          { title: "Amber", value: "amber" },
+        ],
+        layout: "dropdown",
+      },
+    }),
     defineField({
       name: "priceAmount",
       title: "Price (₹)",
@@ -59,7 +92,8 @@ export const catalogItem = defineType({
       title: "Thumbnail",
       type: "image",
       options: { hotspot: true },
-      description: "Optional. Used for the flagship block; cards use a colour wash.",
+      description:
+        "Optional. Catalog cards don't show it (they use the icon instead); it's used by the flagship block on Home and Learn.",
     }),
     defineField({
       name: "newlyLaunched",
@@ -75,16 +109,11 @@ export const catalogItem = defineType({
       description: "Mark exactly one item as the flagship (Home & Learn hero).",
     }),
     defineField({
-      name: "flagshipKicker",
-      title: "Flagship — kicker",
-      type: "string",
-      hidden: ({ parent }) => !parent?.flagship,
-    }),
-    defineField({
       name: "flagshipPointers",
       title: "Flagship — bullet points",
       type: "array",
       of: [{ type: "string" }],
+      description: "The first two are shown in the flagship block.",
       hidden: ({ parent }) => !parent?.flagship,
     }),
     defineField({ name: "enrollUrl", title: "Enroll URL", type: "url" }),

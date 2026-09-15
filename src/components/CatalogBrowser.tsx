@@ -28,6 +28,10 @@ const SORT_OPTIONS: { value: Sort; label: string }[] = [
 
 const PAGE_SIZE = 8;
 
+// With a handful of workshops, topic pills and dropdowns are more furniture
+// than function. They appear once the catalog outgrows a single page.
+const FILTERS_FROM = PAGE_SIZE + 1;
+
 export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
   const [topic, setTopic] = useState<Topic>("All");
   const [type, setType] = useState<TypeFilter>("All");
@@ -68,73 +72,74 @@ export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
     setPage(1);
   }
 
+  const showFilters = items.length >= FILTERS_FROM;
+
   return (
     <div>
-      {/* Heading */}
-      <h1 className="text-center font-display text-4xl font-bold leading-[1.1] tracking-tight text-content text-balance md:text-5xl">
-        What do you want to <span className="text-saffron">learn</span> today?
-      </h1>
+      {showFilters && (
+        <>
+          {/* Topic pills */}
+          <div className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible">
+            {CATALOG_TOPICS.map((t) => {
+              const on = topic === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setTopic(t);
+                    setPage(1);
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    on
+                      ? "border-saffron bg-saffron text-paper shadow-sm"
+                      : "border-content/15 bg-card text-content-soft hover:border-content/40"
+                  }`}
+                >
+                  <span aria-hidden>{CATALOG_TOPIC_EMOJI[t]}</span>
+                  {t}
+                </button>
+              );
+            })}
+          </div>
 
-      {/* Topic pills */}
-      <div className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible">
-        {CATALOG_TOPICS.map((t) => {
-          const on = topic === t;
-          return (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={on}
-              onClick={() => {
-                setTopic(t);
+          {/* Type + sort controls */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <Dropdown
+              label="Type"
+              value={type}
+              options={TYPE_OPTIONS}
+              onChange={(v) => {
+                setType(v);
                 setPage(1);
               }}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                on
-                  ? "border-saffron bg-saffron text-paper shadow-sm"
-                  : "border-content/15 bg-card text-content-soft hover:border-content/40"
-              }`}
-            >
-              <span aria-hidden>{CATALOG_TOPIC_EMOJI[t]}</span>
-              {t}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Type + sort controls */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <Dropdown
-          label="Type"
-          value={type}
-          options={TYPE_OPTIONS}
-          onChange={(v) => {
-            setType(v);
-            setPage(1);
-          }}
-        />
-        <Dropdown
-          label="Sort"
-          value={sort}
-          options={SORT_OPTIONS}
-          onChange={(v) => {
-            setSort(v);
-            setPage(1);
-          }}
-        />
-        {!isDefault && (
-          <button
-            type="button"
-            onClick={reset}
-            className="px-2 text-sm font-medium text-content-soft/70 underline-offset-4 transition-colors hover:text-saffron hover:underline"
-          >
-            Reset
-          </button>
-        )}
-      </div>
+            />
+            <Dropdown
+              label="Sort"
+              value={sort}
+              options={SORT_OPTIONS}
+              onChange={(v) => {
+                setSort(v);
+                setPage(1);
+              }}
+            />
+            {!isDefault && (
+              <button
+                type="button"
+                onClick={reset}
+                className="px-2 text-sm font-medium text-content-soft/70 underline-offset-4 transition-colors hover:text-saffron hover:underline"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+        </>
+      )}
 
       {/* Grid */}
       {visible.length > 0 ? (
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-12 grid auto-rows-fr grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {visible.map((item) => (
             <CatalogCard key={item.id} item={item} />
           ))}
@@ -145,41 +150,39 @@ export function CatalogBrowser({ items }: { items: CatalogItem[] }) {
         </p>
       )}
 
-      {/* Pagination */}
-      {filtered.length > 0 && (
+      {/* Pagination — nothing to say when everything fits on one page */}
+      {pageCount > 1 && (
         <div className="mt-12 flex flex-col items-center gap-4">
-          {pageCount > 1 && (
-            <div className="flex items-center gap-2">
-              <PageArrow
-                dir="prev"
-                disabled={page === 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-              />
-              {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-current={page === n ? "page" : undefined}
-                  onClick={() => setPage(n)}
-                  className={`h-10 w-10 rounded-full text-sm font-semibold transition-colors ${
-                    page === n
-                      ? "bg-saffron text-paper"
-                      : "border border-content/15 text-content-soft hover:border-content/40"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-              <PageArrow
-                dir="next"
-                disabled={page === pageCount}
-                onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-              />
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            <PageArrow
+              dir="prev"
+              disabled={page === 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+            />
+            {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-current={page === n ? "page" : undefined}
+                onClick={() => setPage(n)}
+                className={`h-10 w-10 rounded-full text-sm font-semibold transition-colors ${
+                  page === n
+                    ? "bg-saffron text-paper"
+                    : "border border-content/15 text-content-soft hover:border-content/40"
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+            <PageArrow
+              dir="next"
+              disabled={page === pageCount}
+              onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+            />
+          </div>
           <p className="text-sm text-content-soft">
-            Showing {start + 1}–{Math.min(start + PAGE_SIZE, filtered.length)} of{" "}
-            {filtered.length}
+            Showing {start + 1}–{Math.min(start + PAGE_SIZE, filtered.length)}{" "}
+            of {filtered.length}
           </p>
         </div>
       )}

@@ -20,7 +20,6 @@ async function run() {
       title: item.title,
       type: item.type,
       topic: item.topic,
-      description: item.description,
       priceAmount: priceToAmount(item.price),
       duration: item.duration,
       rating: item.rating,
@@ -31,7 +30,6 @@ async function run() {
       knowMoreUrl: item.knowMoreUrl,
     };
     if (item.flagship) {
-      doc.flagshipKicker = FLAGSHIP.kicker;
       doc.flagshipPointers = FLAGSHIP.pointers;
     }
     tx.createOrReplace(doc as never);

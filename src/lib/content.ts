@@ -34,6 +34,18 @@ export type CatalogTopic =
   | "Money"
   | "Writing";
 export type CatalogType = "Workshop" | "Course" | "Ebook" | "Tools";
+// Glyphs a catalog card can carry in place of a photo. Keep in sync with the
+// `icon` option list in src/sanity/schemaTypes/catalogItem.ts.
+export type CatalogIcon =
+  | "camera"
+  | "scissors"
+  | "sparkles"
+  | "play"
+  | "coins"
+  | "pen";
+// Card tints (see .tint-* in globals.css). Keep in sync with the `cardColor`
+// option list in src/sanity/schemaTypes/catalogItem.ts.
+export type CatalogColor = "indigo" | "saffron" | "pink" | "green" | "amber";
 
 export const CATALOG_TOPICS: ("All" | CatalogTopic)[] = [
   "All",
@@ -60,13 +72,23 @@ export const CATALOG_TOPIC_EMOJI: Record<"All" | CatalogTopic, string> = {
   Writing: "✍️",
 };
 
+// The flagship block's data: a catalog item's identity plus its pointers.
+export type Flagship = Pick<CatalogItem, "id" | "title" | "topic" | "icon" | "cardColor"> & {
+  pointers: string[];
+  price: string;
+  thumbnail: string;
+  enrollUrl: string;
+  knowMoreUrl: string;
+};
+
 export type CatalogItem = {
   id: string;
   title: string;
   type: CatalogType;
   topic: CatalogTopic;
   thumbnail: string;
-  description: string;
+  icon?: CatalogIcon; // card glyph; picked from the title when unset
+  cardColor?: CatalogColor; // card tint; follows the topic when unset
   price: string;
   duration: string; // e.g. "1 hr 3 min"
   rating: number; // e.g. 4.8
@@ -85,8 +107,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "AI",
     thumbnail:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
-    description:
-      "Build a repeatable AI workflow for scripting, editing and publishing faster.",
     price: "₹4,999",
     duration: "1 hr 3 min",
     rating: 4.8,
@@ -102,8 +122,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "YouTube",
     thumbnail:
       "https://images.unsplash.com/photo-1593720219276-0b1eacd0aef4?w=800&q=80",
-    description:
-      "Packaging, retention and publishing systems that took our channel past 100K.",
     price: "₹3,499",
     duration: "2 hr 14 min",
     rating: 4.7,
@@ -119,8 +137,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Instagram",
     thumbnail:
       "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
-    description:
-      "A live two-day workshop on reels, hooks and the 2026 Instagram algorithm.",
     price: "₹1,499",
     duration: "2 days · live",
     rating: 4.9,
@@ -135,8 +151,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Money",
     thumbnail:
       "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80",
-    description:
-      "How Indian creators price brand deals, manage taxes and diversify income.",
     price: "₹499",
     duration: "48 pages",
     rating: 4.6,
@@ -151,8 +165,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "YouTube",
     thumbnail:
       "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80",
-    description:
-      "A one-day sprint to script and shoot a week of Shorts that actually land.",
     price: "₹999",
     duration: "1 day · live",
     rating: 4.8,
@@ -167,8 +179,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Instagram",
     thumbnail:
       "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80",
-    description:
-      "Plug-and-play hook templates, caption frameworks and a posting calendar.",
     price: "₹799",
     duration: "30+ templates",
     rating: 4.8,
@@ -183,8 +193,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "AI",
     thumbnail:
       "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80",
-    description:
-      "Our internal AI prompts and presets for thumbnails that get the click.",
     price: "₹699",
     duration: "Prompt pack",
     rating: 4.7,
@@ -200,8 +208,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Money",
     thumbnail:
       "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
-    description:
-      "Pitch decks, media kits and outreach scripts to close your first paid deal.",
     price: "₹2,499",
     duration: "1 hr 41 min",
     rating: 4.9,
@@ -216,8 +222,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Writing",
     thumbnail:
       "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80",
-    description:
-      "Turn a rough idea into a tight, retention-first script using our story blueprints.",
     price: "₹1,999",
     duration: "1 hr 52 min",
     rating: 4.8,
@@ -232,8 +236,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Writing",
     thumbnail:
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80",
-    description:
-      "A swipe file of 100 opening lines, broken down by why each one stops the scroll.",
     price: "₹399",
     duration: "36 pages",
     rating: 4.7,
@@ -248,8 +250,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "YouTube",
     thumbnail:
       "https://images.unsplash.com/photo-1626785774625-0b1c2c4a05a1?w=800&q=80",
-    description:
-      "Composition, contrast and psychology behind thumbnails that lift your CTR.",
     price: "₹1,299",
     duration: "58 min",
     rating: 4.6,
@@ -264,8 +264,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "AI",
     thumbnail:
       "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80",
-    description:
-      "A live session on cutting your edit time in half with AI-assisted workflows.",
     price: "₹1,199",
     duration: "1 day · live",
     rating: 4.8,
@@ -281,8 +279,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Money",
     thumbnail:
       "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80",
-    description:
-      "Every revenue stream on Instagram, from brand deals to your own digital products.",
     price: "₹2,299",
     duration: "1 hr 24 min",
     rating: 4.7,
@@ -297,8 +293,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "Writing",
     thumbnail:
       "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80",
-    description:
-      "Fill-in-the-blank caption and carousel templates for a month of posts.",
     price: "₹599",
     duration: "40+ templates",
     rating: 4.6,
@@ -313,8 +307,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "YouTube",
     thumbnail:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-    description:
-      "A plain-English guide to the four metrics that actually decide your growth.",
     price: "₹449",
     duration: "44 pages",
     rating: 4.5,
@@ -329,8 +321,6 @@ export const CATALOG: CatalogItem[] = [
     topic: "AI",
     thumbnail:
       "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80",
-    description:
-      "A live build of an AI-assisted faceless channel, from niche to first upload.",
     price: "₹1,499",
     duration: "2 days · live",
     rating: 4.8,
@@ -341,10 +331,10 @@ export const CATALOG: CatalogItem[] = [
 ];
 
 // Flagship course — reused identically on Home & Learn.
-export const FLAGSHIP = {
+export const FLAGSHIP: Flagship = {
   id: "ai-content-creation",
   title: "AI in Content Creation",
-  kicker: "Flagship Course",
+  topic: "AI",
   pointers: [
     "Build an end-to-end AI workflow from idea to published video",
     "Use AI for scripting, editing, thumbnails and repurposing",
@@ -403,21 +393,31 @@ export const WHAT_WE_DO: WhatWeDoItem[] = [
 ];
 
 // Home "growth" band — one featured stat on the left, a list on the right.
+// All-time numbers for the home "numbers" band: two headline stats, each
+// with a one-line caption. Update the values here as the channels grow.
 export const GROWTH = {
-  kicker: "Every single month",
-  feature: {
-    value: "500M",
-    plus: "+",
-    caption: {
-      prefix: "views, more than the population of ",
-      emphasis: "the United States",
-      suffix: ".",
-    },
-  },
+  kicker: "All time",
   stats: [
-    { label: "Avg. views / video", value: "1.9M" },
-    { label: "Engagement rate", value: "6.8%" },
-    { label: "Total followers", value: "11.5M" },
+    {
+      label: "Total views",
+      value: "6B",
+      plus: "+",
+      caption: {
+        prefix: "More than the population of ",
+        emphasis: "Asia",
+        suffix: ".",
+      },
+    },
+    {
+      label: "Total followers",
+      value: "11.5M",
+      plus: "",
+      caption: {
+        prefix: "Across ",
+        emphasis: "every platform",
+        suffix: " we're on.",
+      },
+    },
   ],
 } as const;
 
@@ -506,35 +506,40 @@ export const FILMED_PLACES: FilmedPlace[] = [
 ];
 
 // Brands we've worked with — auto-scrolling marquee on the home page.
-// `logo` is optional: if omitted the brand name is shown as a wordmark chip.
-// Swap `thumbnail` for the real video still and `videoUrl` for the post link.
+// Static fallback until `brand` documents exist in Sanity. Logos live in
+// /public/brands, full colour. `showName` is false when the logo is a
+// wordmark that already spells the name. Dark mode keeps colour logos as they
+// are; a logo that is only dark ink either swaps to its `logoDark` file (when
+// the brand publishes one) or, with `mono`, is shown white — the same mark,
+// just legible on ink.
 export type BrandWork = {
   brand: string;
   logo: string;
+  logoDark?: string;
+  showName?: boolean;
+  mono?: boolean;
+  /** "light" when the only file the brand publishes is its white logo. */
+  ink?: "dark" | "light";
 };
 
-// Real client list. White monochrome marks so they sit uniformly on the dark
-// logo cards. Simple Icons only carries a handful of these; the rest render as
-// wordmarks (BrandMarquee centers the name when `logo` is empty) until real
-// assets land in /public.
 export const BRAND_WORK: BrandWork[] = [
-  { brand: "Unacademy", logo: "https://cdn.simpleicons.org/unacademy/ffffff" },
-  { brand: "Emergent AI", logo: "" },
-  { brand: "OpenAI", logo: "" },
-  { brand: "Google", logo: "https://cdn.simpleicons.org/google/ffffff" },
-  { brand: "Netflix", logo: "https://cdn.simpleicons.org/netflix/ffffff" },
-  { brand: "Hotstar", logo: "" },
-  { brand: "Lenskart", logo: "" },
-  { brand: "Masters Union", logo: "" },
+  { brand: "Unacademy", logo: "/brands/unacademy.svg", showName: false },
+  { brand: "Emergent AI", logo: "/brands/emergent.svg", showName: false, mono: true, ink: "light" },
+  { brand: "OpenAI", logo: "/brands/openai.svg", showName: false, mono: true },
+  { brand: "Google", logo: "/brands/google.svg", showName: false },
+  { brand: "Netflix", logo: "/brands/netflix.svg", showName: false },
+  { brand: "Hotstar", logo: "/brands/hotstar.svg", showName: false },
+  { brand: "Lenskart", logo: "/brands/lenskart.svg", showName: false, mono: true },
+  { brand: "Masters' Union", logo: "/brands/mastersunion.webp", showName: false, mono: true, ink: "light" },
+  { brand: "ITC", logo: "/brands/itc.svg", showName: false, mono: true },
   { brand: "Indulekha", logo: "" },
-  { brand: "Duolingo", logo: "https://cdn.simpleicons.org/duolingo/ffffff" },
-  { brand: "Policy Bazaar", logo: "" },
+  { brand: "Duolingo", logo: "/brands/duolingo.svg", showName: false },
+  { brand: "Policybazaar", logo: "/brands/policybazaar.svg", showName: false, mono: true },
   { brand: "Ditto", logo: "" },
-  { brand: "PhysicsWallah", logo: "" },
-  { brand: "PhonePe", logo: "https://cdn.simpleicons.org/phonepe/ffffff" },
-  { brand: "Gamma", logo: "" },
-  { brand: "Odoo", logo: "https://cdn.simpleicons.org/odoo/ffffff" },
-  { brand: "Cashmere", logo: "" },
+  { brand: "PhysicsWallah", logo: "/brands/physicswallah.svg", showName: true, mono: true },
+  { brand: "PhonePe", logo: "/brands/phonepe.svg", showName: false },
+  { brand: "Gamma", logo: "/brands/gamma.svg", showName: false, mono: true },
+  { brand: "Odoo", logo: "/brands/odoo.svg", showName: false },
 ];
 
 // The Vibe grid is a masonry of frames. A frame is either a looping muted

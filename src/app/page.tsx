@@ -1,6 +1,10 @@
 import { Section, SectionHeading } from "@/components/Section";
 import { VibeGrid } from "@/components/VibeGrid";
 import { Catalog } from "@/components/Catalog";
+import { FlagshipBlock } from "@/components/FlagshipBlock";
+import { PodcastRow } from "@/components/PodcastRow";
+import { getPodcastEpisodes } from "@/lib/podcast";
+import { getLearnFormats } from "@/lib/learnFormats";
 import { WhatWeDo } from "@/components/WhatWeDo";
 import { HeroVideo } from "@/components/HeroVideo";
 import { BrandMarquee } from "@/components/BrandMarquee";
@@ -12,11 +16,29 @@ import { IndiaMap } from "@/components/IndiaMap";
 import { getCatalogItems } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/settings";
 import { getFilmedPlaces } from "@/lib/filmedPlaces";
+import { getBrands } from "@/lib/brands";
 
 export default async function HomePage() {
   const catalogItems = await getCatalogItems();
   const settings = await getSiteSettings();
   const filmedPlaces = await getFilmedPlaces();
+  const [liveEpisodes, formats, brands] = await Promise.all([
+    getPodcastEpisodes(6),
+    getLearnFormats(),
+    getBrands(),
+  ]);
+  // Live from YouTube when the API key is set; otherwise the editor-picked
+  // podcast videos from Sanity (no durations, so those lines stay blank).
+  const episodes = liveEpisodes.length
+    ? liveEpisodes
+    : formats.podcast.videos.map((v, i) => ({
+        id: `${v.url}-${i}`,
+        title: v.title,
+        url: v.url,
+        thumbnail: v.thumbnail,
+        duration: "",
+        publishedAt: "",
+      }));
   return (
     <>
       {/* Hero — video anchored to the right, solid panel on the left */}
@@ -87,43 +109,37 @@ export default async function HomePage() {
         </Reveal>
       </Section>
 
-      {/* Growth band — featured stat + list */}
+      {/* Numbers band — two all-time headline stats */}
       <section className="bg-canvas-2 py-10 text-content md:py-14">
-        <div className="container-page grid gap-14 md:grid-cols-2 md:items-center md:gap-20">
-          {/* Featured stat */}
-          <Reveal>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-saffron">
-              {GROWTH.kicker}
-            </p>
-            <div className="mt-4 font-display text-7xl font-extrabold leading-[0.9] tracking-tight text-content md:text-[8.5rem]">
-              <CountUp value={GROWTH.feature.value} />
-              <span className="text-saffron">{GROWTH.feature.plus}</span>
-            </div>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-content/60">
-              {GROWTH.feature.caption.prefix}
-              <span className="font-serif italic text-content/75">
-                {GROWTH.feature.caption.emphasis}
-              </span>
-              {GROWTH.feature.caption.suffix}
-            </p>
-          </Reveal>
-
-          {/* Stat list */}
-          <div className="md:pl-6">
+        <div className="container-page">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-saffron">
+            {GROWTH.kicker}
+          </p>
+          <div className="mt-8 grid gap-12 md:grid-cols-2 md:gap-0">
             {GROWTH.stats.map((s, i) => (
               <Reveal
                 key={s.label}
-                delay={i * 110}
-                className={`flex items-baseline justify-between gap-6 py-6 ${
-                  i > 0 ? "border-t border-content/10" : ""
-                }`}
+                delay={i * 120}
+                className={
+                  i > 0
+                    ? "border-t border-content/10 pt-12 md:border-l md:border-t-0 md:pl-16 md:pt-0"
+                    : "md:pr-16"
+                }
               >
-                <span className="text-sm font-medium uppercase tracking-wide text-content/55">
+                <p className="text-sm font-medium uppercase tracking-wide text-content/55">
                   {s.label}
-                </span>
-                <span className="font-display text-3xl font-bold text-content md:text-4xl">
+                </p>
+                <div className="mt-3 font-display text-7xl font-extrabold leading-[0.9] tracking-tight text-content md:text-[7.5rem]">
                   <CountUp value={s.value} />
-                </span>
+                  {s.plus && <span className="text-saffron">{s.plus}</span>}
+                </div>
+                <p className="mt-6 max-w-sm text-lg leading-relaxed text-content/60">
+                  {s.caption.prefix}
+                  <span className="font-serif italic text-content/75">
+                    {s.caption.emphasis}
+                  </span>
+                  {s.caption.suffix}
+                </p>
               </Reveal>
             ))}
           </div>
@@ -140,7 +156,7 @@ export default async function HomePage() {
           />
         </div>
         <div className="mt-10">
-          <BrandMarquee />
+          <BrandMarquee brands={brands} />
         </div>
       </section>
 
@@ -167,15 +183,34 @@ export default async function HomePage() {
         </Reveal>
       </Section>
 
-      {/* Catalog preview */}
-      <Section className="bg-canvas-2/50">
+      {/* The Podcast — latest long-form episodes from the Learn channel */}
+      <PodcastRow episodes={episodes} watchUrl={formats.podcast.linkUrl} />
+
+      {/* Learn with us — the flagship course, then the rest of the catalog in
+          the Sanity ranking (the flagship is left out of the grid since it's
+          right above it). */}
+      <Section id="learn">
         <SectionHeading
           kicker="Learn with us"
-          title="Courses, workshops & tools"
-          intro="A preview of what we teach. See the full catalog to filter by topic and type."
+          title={
+            <>
+              The classroom{" "}
+              <span className="font-serif font-normal italic text-saffron">
+                for Creators.
+              </span>
+            </>
+          }
         />
-        <div className="mt-8">
-          <Catalog items={catalogItems} limit={4} columns={4} viewAllHref="/catalog" />
+        <div className="mt-10">
+          <FlagshipBlock />
+        </div>
+        <div className="mt-5">
+          <Catalog
+            items={catalogItems.filter((item) => !item.flagship)}
+            limit={4}
+            columns={4}
+            viewAllHref="/catalog"
+          />
         </div>
       </Section>
 

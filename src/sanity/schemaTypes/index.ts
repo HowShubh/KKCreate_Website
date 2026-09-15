@@ -8,6 +8,7 @@ import { filmedPlace } from "./filmedPlace";
 import { author } from "./author";
 import { photoEssay } from "./photoEssay";
 import { jobOpening } from "./jobOpening";
+import { brand } from "./brand";
 
 // Add future document types here (vibeFrame, review…).
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -20,4 +21,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   photoEssay,
   author,
   jobOpening,
+  brand,
 ];

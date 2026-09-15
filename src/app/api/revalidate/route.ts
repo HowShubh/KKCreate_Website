@@ -10,6 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
 //   _type in ["photoEssay", "author"]   → photo-essays  (listing + essay pages)
 //   _type == "learnFormats"             → learn-formats (Learn "However you learn")
 //   _type == "jobOpening"               → careers       (/careers list)
+//   _type == "brand"                    → brands        (Home logo marquee)
 //
 // The webhook body isn't needed — every tag is revalidated on every call,
 // which keeps the Sanity webhook config to a single hook if preferred.
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
   if (!process.env.SANITY_REVALIDATE_SECRET || secret !== process.env.SANITY_REVALIDATE_SECRET) {
     return NextResponse.json({ ok: false, message: "Invalid secret" }, { status: 401 });
   }
-  const tags = ["catalog", "photo-essays", "learn-formats", "careers"];
+  const tags = ["catalog", "photo-essays", "learn-formats", "careers", "brands"];
   tags.forEach(revalidateTag);
   return NextResponse.json({ ok: true, revalidated: true, tags });
 }

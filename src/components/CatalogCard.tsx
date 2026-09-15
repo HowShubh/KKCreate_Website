@@ -1,156 +1,151 @@
-import Image from "next/image";
-import { type CatalogItem, type CatalogType } from "@/lib/content";
+import { type CatalogItem } from "@/lib/content";
 import { withUtm } from "@/lib/utm";
+import { Icon, iconFor, tintClass } from "@/components/catalogVisuals";
 
-// Gradient wash per product type — gives each card a distinct, on-brand tint.
-const HERO_GRADIENT: Record<CatalogType, string> = {
-  Course: "from-indigo-deep via-[#26305c] to-[#3a4a7a]",
-  Workshop: "from-[#4a4021] via-[#6b5a24] to-[#a9852b]",
-  Ebook: "from-[#2e2a1c] via-[#4a4021] to-[#6b5d1f]",
-  Tools: "from-saffron-dark via-[#a9502a] to-clay",
-};
-
-// Diagonal hatching drawn over the gradient for a subtle textured backdrop.
-const STRIPES: React.CSSProperties = {
-  backgroundImage:
-    "repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 13px)",
-};
+// A soft, tinted card, the same shape every time: an icon that says what the
+// workshop is about, the type tag, the title, a meta row, and a single
+// "Register Now" pill. No thumbnail — every workshop is fronted by the same
+// two presenters, so a photo told you nothing the icon doesn't — and no
+// description: the enrolment page does that job.
+//
+// The meta row is rating + learners. A newly launched workshop has neither
+// yet, so it gets a "be the first" block in that slot instead (plus a "NEW"
+// sticker in the corner from `sm` up, where there's room beside the tag).
+//
+// Tint and icon come from catalogVisuals (editor-set in Sanity, with topic /
+// title fallbacks). Phones show two cards per row, so everything is a step
+// smaller below `sm`.
 
 export function CatalogCard({ item }: { item: CatalogItem }) {
-  const gradient = item.flagship
-    ? "from-indigo-deep via-[#232a4d] to-[#2c2540]"
-    : HERO_GRADIENT[item.type];
-
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-hairline bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {/* Hero — uploaded thumbnail if set, else the textured gradient placeholder */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-ink-soft">
-        {item.thumbnail ? (
-          <>
-            <Image
-              src={item.thumbnail}
-              alt={item.title}
-              fill
-              sizes="(max-width: 1024px) 45vw, 25vw"
-              className="object-cover"
-            />
-            {/* Scrim so the tag + title stay legible over any photo */}
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25"
-              aria-hidden
-            />
-          </>
-        ) : (
-          <>
-            <div
-              className={`absolute inset-0 bg-gradient-to-br ${gradient}`}
-              aria-hidden
-            />
-            <div className="absolute inset-0" style={STRIPES} aria-hidden />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10"
-              aria-hidden
-            />
-            {/* KK badge + play cue, biased upward so it never collides with a
-                two-line title on short cards */}
-            <div className="absolute inset-x-0 top-0 flex flex-col items-center gap-2.5 pt-[14%] md:gap-3 md:pt-[18%]">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 backdrop-blur-sm md:h-20 md:w-20">
-                <span className="font-display text-xl font-extrabold tracking-tight text-white/45 md:text-2xl">
-                  KK
-                </span>
-              </span>
-              <PlayIcon />
-            </div>
-          </>
-        )}
+    <article
+      className={`${tintClass(item)} group relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-(--tint) p-4 text-content shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5`}
+    >
+      {/* Blob — the soft shape in the top-right corner */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -top-20 -z-10 h-52 w-52 rounded-full bg-(--tint-2) opacity-80"
+      />
 
-        {/* Two separate tags so a flagship item still shows what it is: the
-            flagship marker sits left, the product type always sits right.
-            A flex row rather than two absolute corners — on a narrow two-up
-            grid the cards get slim enough for the pair to collide. */}
-        <div className="absolute inset-x-3 top-3 z-10 flex items-start gap-1.5">
-          {item.flagship && (
-            <span className="shrink-0 rounded-md bg-saffron px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-paper shadow-sm md:px-2.5 md:text-[10px] md:tracking-wider">
-              Flagship
-            </span>
-          )}
-          <span className="ml-auto shrink-0 rounded-md bg-ink/80 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-paper shadow-sm md:px-2.5 md:text-[10px] md:tracking-wider">
-            {item.type}
+      {/* "NEW" sticker, riding the blob. The dot pulses (still, under
+          reduced-motion). Hidden on phones, where a two-up card has no room
+          for it beside the tag — the "be the first" block carries the news. */}
+      {item.newlyLaunched && (
+        <span className="absolute right-4 top-4 hidden rotate-6 items-center gap-1.5 rounded-md bg-saffron px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-paper shadow-md sm:inline-flex">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-paper opacity-80 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-paper" />
           </span>
-        </div>
-
-        {/* Title (faint echo only on the gradient placeholder). Duration is
-            deliberately not shown — it stays editable in Sanity. */}
-        <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center p-4 text-center">
-          <span className="relative inline-block">
-            {!item.thumbnail && (
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-2 font-display text-sm font-extrabold uppercase leading-tight tracking-tight text-white/15 md:text-base"
-              >
-                {item.title}
-              </span>
-            )}
-            <h3 className="relative font-display text-sm font-extrabold uppercase leading-tight tracking-tight text-white drop-shadow-sm md:text-base">
-              {item.title}
-            </h3>
-          </span>
-        </div>
-      </div>
-
-      {/* Newly-launched ribbon, or the rating + learners band */}
-      {item.newlyLaunched ? (
-        <div className="flex items-center justify-center gap-1.5 bg-saffron px-4 py-2 text-xs font-bold uppercase tracking-wide text-paper">
-          <SparkIcon />
-          Newly Launched
-        </div>
-      ) : (
-        <div className="flex items-center justify-center gap-3 bg-indigo-deep px-4 py-2 text-xs font-medium text-paper">
-          <span className="inline-flex items-center gap-1.5">
-            <StarIcon />
-            {item.rating.toFixed(1)} rating
-          </span>
-          <span className="h-3 w-px bg-paper/30" />
-          <span>{item.enrolled} learners</span>
-        </div>
+          New
+        </span>
       )}
 
-      {/* CTA. Price is deliberately not shown — it stays editable in Sanity and
-          is quoted on the enrolment page instead. */}
-      <div className="px-4 py-3">
+      {/* Icon tile + type */}
+      <div className="flex items-center gap-2 sm:gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-(--tint-2) text-(--accent) sm:h-12 sm:w-12 sm:rounded-xl">
+          <Icon name={iconFor(item)} />
+        </span>
+        <span className="rounded-full bg-(--tint-2) px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-(--accent) sm:px-2.5 sm:py-1 sm:text-[10px]">
+          {item.type}
+        </span>
+      </div>
+
+      <h3 className="mt-3 font-display text-[15px] font-bold leading-snug tracking-tight text-balance sm:mt-4 sm:text-xl">
+        {item.title}
+      </h3>
+
+      {/* Footer pinned to the bottom so pills line up across a row. The meta
+          slot has one fixed height whether it holds the one-line stats or the
+          two-line "be the first" block, so every card's pill and meta sit at
+          the same place. Price and duration are deliberately not shown — both
+          stay editable in Sanity and are quoted on the enrolment page. */}
+      <div className="mt-auto pt-4 sm:pt-5">
+        {item.newlyLaunched ? (
+          <div className="flex min-h-13 items-center gap-2.5 rounded-lg bg-(--tint-2) px-3 py-1.5 sm:rounded-xl sm:px-3.5 sm:py-2">
+            <BarsIcon />
+            {/* Shorter wording on a phone so the block stays two lines */}
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold leading-tight text-(--accent) sm:text-sm">
+                <span className="sm:hidden">Be the first</span>
+                <span className="hidden sm:inline">Be the first to learn</span>
+              </span>
+              <span className="mt-0.5 block text-[11px] text-content-soft sm:text-[13px]">
+                <span className="sm:hidden">Newly launched</span>
+                <span className="hidden sm:inline">Newly launched workshop</span>
+              </span>
+            </span>
+          </div>
+        ) : (
+          /* Two lines on a phone, one line from `sm` up. */
+          <p className="flex min-h-13 flex-col justify-center gap-1 text-[13px] text-content-soft sm:flex-row sm:items-center sm:gap-2.5 sm:text-[15px]">
+            <span className="inline-flex items-center gap-1.5">
+              <StarIcon />
+              <span className="font-semibold text-content">
+                {item.rating.toFixed(1)}
+              </span>
+            </span>
+            <span aria-hidden className="hidden h-4 w-px bg-content/20 sm:block" />
+            <span className="inline-flex items-center gap-1.5">
+              <PeopleIcon />
+              {item.enrolled} learners
+            </span>
+          </p>
+        )}
         <a
           href={withUtm(item.enrollUrl, { campaign: "catalog" })}
           target="_blank"
           rel="noopener noreferrer"
-          className="block whitespace-nowrap rounded-full bg-saffron px-4 py-2 text-center text-sm font-semibold text-paper transition-colors hover:bg-saffron-dark"
+          className="mt-3 flex items-center justify-center gap-2 rounded-full bg-card px-3 py-2 text-[13px] font-semibold text-(--accent) shadow-sm transition-colors hover:bg-(--accent) hover:text-paper sm:mt-4 sm:inline-flex sm:px-5 sm:py-2.5 sm:text-sm dark:bg-paper/10 dark:hover:bg-(--accent)"
         >
           Register Now
+          <span
+            aria-hidden
+            className="hidden transition-transform group-hover:translate-x-0.5 sm:inline"
+          >
+            →
+          </span>
         </a>
       </div>
     </article>
   );
 }
 
-function PlayIcon() {
+function BarsIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 fill-white/70" aria-hidden>
-      <path d="M8 5.5v13l11-6.5-11-6.5z" />
+    <svg
+      viewBox="0 0 24 24"
+      className="hidden h-5 w-5 shrink-0 text-(--accent) sm:block"
+      fill="currentColor"
+      aria-hidden
+    >
+      <rect x="3" y="12" width="3" height="9" rx="1" />
+      <rect x="8.5" y="7" width="3" height="14" rx="1" />
+      <rect x="14" y="10" width="3" height="11" rx="1" />
+      <rect x="19.5" y="4" width="1.5" height="17" rx="0.75" />
     </svg>
   );
 }
 
 function StarIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-marigold" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-marigold" aria-hidden>
       <path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.9l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z" />
     </svg>
   );
 }
 
-function SparkIcon() {
+function PeopleIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current" aria-hidden>
-      <path d="M12 2l1.8 5.9L20 9.7l-5.2 2.1L12 18l-2.8-6.2L4 9.7l6.2-1.8L12 2z" />
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4 text-(--accent)"
+      fill="currentColor"
+      aria-hidden
+    >
+      <circle cx="9" cy="8" r="3.2" />
+      <circle cx="16.5" cy="9.5" r="2.4" />
+      <path d="M3 18.5c0-3 2.7-5 6-5s6 2 6 5V19H3v-.5Z" />
+      <path d="M15.5 14.4c.3 0 .7-.1 1-.1 2.5 0 4.5 1.5 4.5 3.7V19h-4.3v-.5c0-1.6-.4-2.9-1.2-4.1Z" />
     </svg>
   );
 }

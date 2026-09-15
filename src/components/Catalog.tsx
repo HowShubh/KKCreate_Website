@@ -21,12 +21,12 @@ export function Catalog({
   return (
     <div>
       <div
-        className={`grid ${
+        className={`grid auto-rows-fr ${
           columns === 5
-            ? "grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+            ? "grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
             : columns === 4
-              ? "grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4"
-              : "gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              ? "grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
+              : "grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3"
         }`}
       >
         {visible.map((item, i) => (
