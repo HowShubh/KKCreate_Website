@@ -7,12 +7,21 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { getCatalogItems } from "@/lib/catalog";
 import { getLearnFormats, type LearnFormat } from "@/lib/learnFormats";
 import { StackCarousel } from "@/components/StackCarousel";
+import { LearnComingSoon } from "@/components/LearnComingSoon";
+import { LEARN_LIVE } from "@/lib/featureFlags";
 
-export const metadata: Metadata = {
-  title: "Learn",
-  description:
-    "Workshops, courses, ebooks and tools to grow as a creator, from the KK Create team.",
-};
+export const metadata: Metadata = LEARN_LIVE
+  ? {
+      title: "Learn",
+      description:
+        "Workshops, courses, ebooks and tools to grow as a creator, from the KK Create team.",
+    }
+  : {
+      title: "Learn, live 15 December",
+      description:
+        "The KK Create classroom for creators is being rebuilt. Live on 15 December.",
+      robots: { index: false, follow: true },
+    };
 
 // Filmstrip — behind-the-scenes frames, pre-cropped to 12:7 in /public/learn.
 const FILMSTRIP = [
@@ -29,6 +38,8 @@ const FILMSTRIP = [
 ];
 
 export default async function LearnPage() {
+  if (!LEARN_LIVE) return <LearnComingSoon />;
+
   const [catalogItems, formats] = await Promise.all([
     getCatalogItems(),
     getLearnFormats(),

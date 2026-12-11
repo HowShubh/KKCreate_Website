@@ -15,3 +15,9 @@
 // inlined at build time, so a rebuild is required for the flip to take effect.
 export const PHOTO_ESSAYS_LIVE =
   process.env.NEXT_PUBLIC_PHOTO_ESSAYS_LIVE === "true";
+
+// LEARN_LIVE gates the /learn page while it's being rebuilt (back by 15 Dec
+// 2026). When it's off, /learn renders a "we're cooking" banner and is left out
+// of sitemap.xml. /catalog stays live, so courses can still be bought.
+// To launch, set NEXT_PUBLIC_LEARN_LIVE=true in the host's env and redeploy.
+export const LEARN_LIVE = process.env.NEXT_PUBLIC_LEARN_LIVE === "true";

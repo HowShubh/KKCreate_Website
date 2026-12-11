@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PHOTO_ESSAYS_LIVE } from "@/lib/featureFlags";
+import { LEARN_LIVE, PHOTO_ESSAYS_LIVE } from "@/lib/featureFlags";
 import { getPhotoEssays } from "@/lib/photoEssays";
 import { SITE_URL } from "@/lib/siteUrl";
 
@@ -8,7 +8,9 @@ import { SITE_URL } from "@/lib/siteUrl";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/learn`, changeFrequency: "weekly", priority: 0.8 },
+    ...(LEARN_LIVE
+      ? [{ url: `${SITE_URL}/learn`, changeFrequency: "weekly" as const, priority: 0.8 }]
+      : []),
     { url: `${SITE_URL}/catalog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/careers`, changeFrequency: "weekly", priority: 0.5 },
   ];
