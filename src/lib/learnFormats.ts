@@ -33,8 +33,8 @@ export type LearnFormats = {
 };
 
 const FALLBACK: LearnFormats = {
-  sectionHeading: "However you learn,",
-  sectionHeadingAccent: "we’re already there",
+  sectionHeading: "Knowledge to build sustainable creator career",
+  sectionHeadingAccent: "",
   podcast: {
     kicker: "Got an hour?",
     heading: "Podcasts with creators",
