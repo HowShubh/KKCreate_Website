@@ -16,8 +16,8 @@
 export const PHOTO_ESSAYS_LIVE =
   process.env.NEXT_PUBLIC_PHOTO_ESSAYS_LIVE === "true";
 
-// LEARN_LIVE gates the /learn page while it's being rebuilt (back by 15 Dec
-// 2026). When it's off, /learn renders a "we're cooking" banner and is left out
-// of sitemap.xml. /catalog stays live, so courses can still be bought.
-// To launch, set NEXT_PUBLIC_LEARN_LIVE=true in the host's env and redeploy.
-export const LEARN_LIVE = process.env.NEXT_PUBLIC_LEARN_LIVE === "true";
+// LEARN_LIVE is on by default: /learn is a normal, indexed page in the sitemap.
+// Set NEXT_PUBLIC_LEARN_LIVE=false in the host's env and redeploy to switch it
+// back to the "we're cooking" holding page (noindexed, left out of sitemap.xml).
+// /catalog stays live either way, so courses can still be bought.
+export const LEARN_LIVE = process.env.NEXT_PUBLIC_LEARN_LIVE !== "false";
