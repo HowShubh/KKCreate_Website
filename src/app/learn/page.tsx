@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section, SectionHeading } from "@/components/Section";
-import { FlagshipBlock } from "@/components/FlagshipBlock";
 import { Catalog } from "@/components/Catalog";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { getCatalogItems } from "@/lib/catalog";
@@ -154,11 +153,6 @@ export default async function LearnPage() {
         </div>
       </section>
 
-      {/* Flagship */}
-      <Section className="bg-canvas-2/50">
-        <FlagshipBlock />
-      </Section>
-
       {/* Catalog preview */}
       <Section id="catalog">
         <SectionHeading
@@ -167,7 +161,7 @@ export default async function LearnPage() {
           intro="A taste of what we teach. See the full catalog for everything."
         />
         <div className="mt-8">
-          <Catalog items={catalogItems} limit={4} columns={4} viewAllHref="/catalog" />
+          <Catalog items={catalogItems} limit={4} showCourses viewAllHref="/catalog" />
         </div>
       </Section>
 

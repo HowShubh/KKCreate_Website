@@ -251,3 +251,38 @@ body:has(.editor-root) > footer {
     animation: none;
   }
 }
+
+/* Catalog thumbnails: on hover or keyboard focus the whole thumbnail grows,
+   with a slight overshoot so it feels lifted. The wide course banner grows
+   less, because the same percentage moves its edges much further. */
+.thumb-lift {
+  --lift: 1.035;
+  /* Grow mostly upwards, away from the rating and button below. */
+  transform-origin: 50% 85%;
+  transition:
+    scale 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
+    box-shadow 300ms ease-out;
+}
+.thumb-lift-wide {
+  --lift: 1.015;
+  transform-origin: center;
+}
+@media (hover: hover) {
+  .group:hover > .thumb-lift,
+  .thumb-lift-wide:hover {
+    scale: var(--lift);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  }
+}
+.group:focus-visible > .thumb-lift {
+  scale: var(--lift);
+}
+.group:active > .thumb-lift {
+  scale: 1.01;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb-lift {
+    --lift: 1;
+    transition: none;
+  }
+}

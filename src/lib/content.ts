@@ -315,7 +315,7 @@ export const CATALOG: CatalogItem[] = [
   },
 ];
 
-// Flagship course — reused identically on Home & Learn.
+// Flagship course. Seed data only (scripts/seed-catalog.ts); not shown on the site.
 export const FLAGSHIP = {
   id: "ai-content-creation",
   title: "AI in Content Creation",

@@ -13,7 +13,7 @@ export type CatalogArt = {
   ink: "dark" | "light"; // text colour that reads on the backdrop
 };
 
-/** The course has its own banner artwork (components/catalog/CourseArt). */
+/** The course has its own banner artwork (components/catalog/CourseBanner). */
 export const AI_COURSE_ID = "course-ai-for-content-creation";
 
 export const CATALOG_ART: Record<string, CatalogArt> = {
@@ -31,7 +31,7 @@ export const CATALOG_ART: Record<string, CatalogArt> = {
   },
   // AI for Content Creation
   "catalog.ai-content-creation": {
-    src: "/catalog/ai.webp", width: 703, height: 657, field: "#b9cdea", ink: "dark",
+    src: "/catalog/ai-toolstack.webp", width: 578, height: 552, field: "#b9cdea", ink: "dark",
   },
   // Learn to Earn from Content
   "catalog.youtube-zero-to-100k": {

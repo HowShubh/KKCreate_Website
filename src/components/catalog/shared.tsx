@@ -46,7 +46,7 @@ export function Artwork({
         height={art.height}
         sizes={sizes}
         priority={priority}
-        className={`absolute left-1/2 -translate-x-1/2 origin-bottom object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none ${cutoutClass}`}
+        className={`absolute left-1/2 -translate-x-1/2 object-contain object-bottom ${cutoutClass}`}
       />
     </div>
   );
