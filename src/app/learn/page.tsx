@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section, SectionHeading } from "@/components/Section";
-import { FlagshipBlock } from "@/components/FlagshipBlock";
 import { Catalog } from "@/components/Catalog";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { getCatalogItems } from "@/lib/catalog";
-import { getLearnFormats, type LearnFormat } from "@/lib/learnFormats";
-import { StackCarousel } from "@/components/StackCarousel";
+import { getLearnFormats } from "@/lib/learnFormats";
+import { LearnFormatsSection } from "@/components/LearnFormatsSection";
 import { LearnComingSoon } from "@/components/LearnComingSoon";
 import { LEARN_LIVE } from "@/lib/featureFlags";
 
@@ -123,51 +122,25 @@ export default async function LearnPage() {
       </section>
 
       {/* However you learn — free formats (podcasts + reels) */}
-      <section className="border-b border-hairline bg-canvas text-content">
-        <div className="container-page py-14 md:py-20">
-          <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-5xl">
-            {formats.sectionHeading}{" "}
-            <span className="font-serif font-normal italic text-saffron">
-              {formats.sectionHeadingAccent}
-            </span>
-          </h2>
-
-          <div className="mt-12 grid gap-16 md:mt-16 md:grid-cols-2 md:gap-x-12 md:gap-y-0">
-            {/* Got an hour? — podcast episode stack */}
-            <div className="flex flex-col">
-              <p className="font-serif text-xl italic text-saffron md:text-2xl">
-                {formats.podcast.kicker}
-              </p>
-              <StackCarousel videos={formats.podcast.videos} variant="landscape" />
-              <FormatFooter format={formats.podcast} />
-            </div>
-
-            {/* Got 90 seconds? — fanned reel deck */}
-            <div className="flex flex-col">
-              <p className="text-right font-serif text-xl italic text-saffron md:text-2xl">
-                {formats.reels.kicker}
-              </p>
-              <StackCarousel videos={formats.reels.videos} variant="portrait" />
-              <FormatFooter format={formats.reels} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Flagship */}
-      <Section className="bg-canvas-2/50">
-        <FlagshipBlock />
-      </Section>
+      <LearnFormatsSection
+        formats={formats}
+        heading={
+          <SectionHeading
+            kicker="From creators, for creators."
+            title={formats.sectionHeading}
+          />
+        }
+      />
 
       {/* Catalog preview */}
       <Section id="catalog">
         <SectionHeading
           kicker="The full catalog"
-          title="Everything we offer"
-          intro="A taste of what we teach. Browse the full catalog to filter by topic and type."
+          title="Programmes to Supercharge Your Journey."
+          intro="A taste of what we teach. See the full catalog for everything."
         />
         <div className="mt-8">
-          <Catalog items={catalogItems} limit={4} columns={4} viewAllHref="/catalog" />
+          <Catalog items={catalogItems} limit={4} showCourses viewAllHref="/catalog" />
         </div>
       </Section>
 
@@ -187,27 +160,3 @@ export default async function LearnPage() {
     </>
   );
 }
-
-function FormatFooter({ format }: { format: LearnFormat }) {
-  return (
-    <div className="mt-6 flex items-end justify-between gap-6">
-      <div>
-        <h3 className="font-display text-xl font-semibold text-content">
-          {format.heading}
-        </h3>
-        <p className="mt-1 text-sm leading-relaxed text-content/60">
-          {format.description}
-        </p>
-      </div>
-      <a
-        href={format.linkUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="shrink-0 whitespace-nowrap text-sm font-semibold text-saffron transition-colors hover:text-saffron-dark"
-      >
-        {format.linkLabel} <span aria-hidden>→</span>
-      </a>
-    </div>
-  );
-}
-

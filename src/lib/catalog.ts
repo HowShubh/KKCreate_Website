@@ -1,12 +1,10 @@
-import { CATALOG, FLAGSHIP, type CatalogItem } from "@/lib/content";
+import { CATALOG, type CatalogItem } from "@/lib/content";
 import { sanityClient } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
 
 // The single source of catalog data for the site. When Sanity is configured it
 // reads published documents; otherwise it returns the static content in
 // content.ts. This is the ONLY file a future backend swap needs to touch.
-
-type Flagship = typeof FLAGSHIP;
 
 // Raw Sanity document shape (loose — mapped into CatalogItem below).
 type CatalogDoc = {
@@ -39,7 +37,6 @@ const ITEMS_QUERY = `*[_type == "catalogItem"] | order(coalesce(order, 9999) asc
 // Display order proper lives in the drag-to-reorder "Catalog order" document.
 // GROQ can't sort by an array's position, so fetch the ids and apply below.
 const ORDER_QUERY = `*[_type == "catalogOrder"][0].items[]._ref`;
-const FLAGSHIP_QUERY = `*[_type == "catalogItem" && flagship == true] | order(_updatedAt desc)[0]{ ${FIELDS} }`;
 
 const CACHE = { next: { tags: ["catalog"], revalidate: 300 } };
 
@@ -53,8 +50,11 @@ function mapItem(doc: CatalogDoc): CatalogItem {
     title: doc.title,
     type: doc.type,
     topic: doc.topic,
+    // Courses fill a wide banner on /catalog, so their photo stays uncropped.
     thumbnail: doc.image
-      ? urlForImage(doc.image).width(1200).height(1200).url()
+      ? doc.type === "Course"
+        ? urlForImage(doc.image).width(2000).url()
+        : urlForImage(doc.image).width(1200).height(1200).url()
       : "",
     description: doc.description ?? "",
     price: formatPrice(doc.priceAmount),
@@ -92,28 +92,5 @@ export async function getCatalogItems(): Promise<CatalogItem[]> {
   } catch (err) {
     console.error("[catalog] Sanity fetch failed — using static fallback:", err);
     return CATALOG;
-  }
-}
-
-export async function getFlagship(): Promise<Flagship> {
-  if (!sanityClient) return FLAGSHIP;
-  try {
-    const doc = await sanityClient.fetch<CatalogDoc | null>(FLAGSHIP_QUERY, {}, CACHE);
-    if (!doc) return FLAGSHIP;
-    return {
-      id: doc._id,
-      title: doc.title,
-      kicker: doc.flagshipKicker ?? "Flagship Course",
-      pointers: doc.flagshipPointers ?? [],
-      price: formatPrice(doc.priceAmount),
-      thumbnail: doc.image
-        ? urlForImage(doc.image).width(1200).url()
-        : FLAGSHIP.thumbnail,
-      enrollUrl: doc.enrollUrl ?? "#",
-      knowMoreUrl: doc.knowMoreUrl ?? "#",
-    };
-  } catch (err) {
-    console.error("[catalog] Sanity flagship fetch failed — using static fallback:", err);
-    return FLAGSHIP;
   }
 }
