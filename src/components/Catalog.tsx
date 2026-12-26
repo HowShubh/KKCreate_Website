@@ -4,7 +4,7 @@ import { CatalogCard } from "@/components/CatalogCard";
 import { Reveal } from "@/components/Reveal";
 
 // Lightweight preview grid used on the Home and Learn pages. The full
-// filter + pagination experience lives on the dedicated /catalog page.
+// set, as posters, lives on the dedicated /catalog page.
 export function Catalog({
   items,
   limit,

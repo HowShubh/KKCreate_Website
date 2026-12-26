@@ -3,7 +3,7 @@ import { defineField, defineType } from "sanity";
 // Mirrors the `CatalogItem` shape in src/lib/content.ts. The `type`/`topic`
 // option lists are duplicated here (not imported) so the Studio bundle stays
 // independent of the app's module aliases. Keep them in sync with
-// CATALOG_TYPES / CATALOG_TOPICS if you add a value.
+// CatalogType / CatalogTopic if you add a value.
 export const catalogItem = defineType({
   name: "catalogItem",
   title: "Catalog item",

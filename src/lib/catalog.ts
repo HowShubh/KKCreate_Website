@@ -53,8 +53,11 @@ function mapItem(doc: CatalogDoc): CatalogItem {
     title: doc.title,
     type: doc.type,
     topic: doc.topic,
+    // Courses fill a wide banner on /catalog, so their photo stays uncropped.
     thumbnail: doc.image
-      ? urlForImage(doc.image).width(1200).height(1200).url()
+      ? doc.type === "Course"
+        ? urlForImage(doc.image).width(2000).url()
+        : urlForImage(doc.image).width(1200).height(1200).url()
       : "",
     description: doc.description ?? "",
     price: formatPrice(doc.priceAmount),

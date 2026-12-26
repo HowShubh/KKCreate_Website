@@ -172,7 +172,7 @@ export default async function HomePage() {
         <SectionHeading
           kicker="Learn with us"
           title="Courses, workshops & tools"
-          intro="A preview of what we teach. See the full catalog to filter by topic and type."
+          intro="A preview of what we teach. See the full catalog for everything."
         />
         <div className="mt-8">
           <Catalog items={catalogItems} limit={4} columns={4} viewAllHref="/catalog" />

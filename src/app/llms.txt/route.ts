@@ -40,7 +40,7 @@ ${essayLines}
 ${essaySection}## Learn
 
 - [Courses & workshops](${SITE_URL}/learn): video-making courses, live workshops and ebooks for creators
-- [Full catalog](${SITE_URL}/catalog): everything we teach, filterable by topic
+- [Full catalog](${SITE_URL}/catalog): everything we teach
 
 ## Contact
 

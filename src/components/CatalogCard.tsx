@@ -104,6 +104,10 @@ export function CatalogCard({ item }: { item: CatalogItem }) {
           <SparkIcon />
           Newly Launched
         </div>
+      ) : !item.rating ? (
+        <div className="bg-indigo-deep px-4 py-2 text-center text-xs font-medium text-paper">
+          {item.duration || item.type}
+        </div>
       ) : (
         <div className="flex items-center justify-center gap-3 bg-indigo-deep px-4 py-2 text-xs font-medium text-paper">
           <span className="inline-flex items-center gap-1.5">

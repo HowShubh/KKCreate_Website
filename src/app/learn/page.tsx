@@ -164,7 +164,7 @@ export default async function LearnPage() {
         <SectionHeading
           kicker="The full catalog"
           title="Everything we offer"
-          intro="A taste of what we teach. Browse the full catalog to filter by topic and type."
+          intro="A taste of what we teach. See the full catalog for everything."
         />
         <div className="mt-8">
           <Catalog items={catalogItems} limit={4} columns={4} viewAllHref="/catalog" />

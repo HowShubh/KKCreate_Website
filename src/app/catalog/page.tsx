@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { CatalogBrowser } from "@/components/CatalogBrowser";
+import { CatalogPosters } from "@/components/catalog/CatalogPosters";
 import { getCatalogItems } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Catalog",
   description:
-    "Browse every KK Create course, workshop, ebook and tool. Filter by topic and type to find what fits where you are right now.",
+    "Every KK Create workshop and course in one place: storytelling, content creation, editing, AI, YouTube and earning from content.",
 };
 
 export default async function CatalogPage() {
-  const items = await getCatalogItems();
-  return (
-    <section className="py-7 md:py-10">
-      <div className="container-page">
-        <CatalogBrowser items={items} />
-      </div>
-    </section>
-  );
+  return <CatalogPosters items={await getCatalogItems()} />;
 }

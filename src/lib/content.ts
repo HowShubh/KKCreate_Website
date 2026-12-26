@@ -35,31 +35,6 @@ export type CatalogTopic =
   | "Writing";
 export type CatalogType = "Workshop" | "Course" | "Ebook" | "Tools";
 
-export const CATALOG_TOPICS: ("All" | CatalogTopic)[] = [
-  "All",
-  "AI",
-  "YouTube",
-  "Instagram",
-  "Money",
-  "Writing",
-];
-export const CATALOG_TYPES: CatalogType[] = [
-  "Workshop",
-  "Course",
-  "Ebook",
-  "Tools",
-];
-
-// Emoji glyphs for the topic filter pills on the catalog page.
-export const CATALOG_TOPIC_EMOJI: Record<"All" | CatalogTopic, string> = {
-  All: "✨",
-  AI: "🤖",
-  YouTube: "▶️",
-  Instagram: "📸",
-  Money: "💰",
-  Writing: "✍️",
-};
-
 export type CatalogItem = {
   id: string;
   title: string;
