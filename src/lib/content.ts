@@ -24,7 +24,6 @@ export type NavLink = {
   href: string;
   /** One line under the label, shown inside the navbar's menu only. */
   description?: string;
-  comingSoon?: boolean;
 };
 /** Sits behind the navbar's three-line button; the footer lists it directly. */
 export type NavMenu = { label: string; links: NavLink[] };
@@ -33,17 +32,21 @@ export const NAV_ITEMS: (NavLink | NavMenu)[] = [
   { label: "Home", href: "/" },
   { label: "Learn", href: "/learn" },
   { label: "Video Resources", href: "/video-resources" },
-  {
-    label: "More",
-    links: [
-      {
-        label: "Photo-essays",
-        href: "/photo-essays",
-        description: "Visual stories from the places we film",
-        comingSoon: !PHOTO_ESSAYS_LIVE,
-      },
-    ],
-  },
+  // Photo-essays is all the menu holds, so it stays off the site until launch.
+  ...(PHOTO_ESSAYS_LIVE
+    ? [
+        {
+          label: "More",
+          links: [
+            {
+              label: "Photo-essays",
+              href: "/photo-essays",
+              description: "Visual stories from the places we film",
+            },
+          ],
+        },
+      ]
+    : []),
 ];
 
 // ---------------------------------------------------------------------------
@@ -364,6 +367,8 @@ export type WhatWeDoItem = {
   description: string;
   image: string;
   featured?: boolean;
+  /** Keeps the card here but off the site. */
+  hidden?: boolean;
 };
 
 export const WHAT_WE_DO: WhatWeDoItem[] = [
@@ -397,6 +402,7 @@ export const WHAT_WE_DO: WhatWeDoItem[] = [
     description:
       "In-studio videos where we break down complex topics through animations and expert interviews, made from our home, built for curious minds.",
     image: "/what-we-do/explainers.jpg",
+    hidden: true,
   },
 ];
 

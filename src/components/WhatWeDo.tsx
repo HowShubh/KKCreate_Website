@@ -4,10 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { WHAT_WE_DO } from "@/lib/content";
 
+const ITEMS = WHAT_WE_DO.filter((item) => !item.hidden);
+
 export function WhatWeDo() {
   const featuredIndex = Math.max(
     0,
-    WHAT_WE_DO.findIndex((i) => i.featured),
+    ITEMS.findIndex((i) => i.featured),
   );
   const [active, setActive] = useState(featuredIndex);
 
@@ -15,7 +17,7 @@ export function WhatWeDo() {
     <>
       {/* Desktop: expand-on-hover accordion */}
       <div className="hidden h-[360px] gap-2 md:flex lg:h-[440px]">
-        {WHAT_WE_DO.map((item, i) => {
+        {ITEMS.map((item, i) => {
           const isActive = i === active;
           return (
             <div
@@ -60,22 +62,19 @@ export function WhatWeDo() {
         })}
       </div>
 
-      {/* Mobile: compact grid — 2 wider cards on top, smaller cards below */}
-      <div className="grid grid-cols-6 gap-2.5 md:hidden">
-        {WHAT_WE_DO.map((item, i) => {
-          const top = i < 2;
+      {/* Mobile: two-by-two grid */}
+      <div className="grid grid-cols-2 gap-2.5 md:hidden">
+        {ITEMS.map((item) => {
           return (
             <div
               key={item.title}
-              className={`relative overflow-hidden rounded-xl bg-canvas-2 ${
-                top ? "col-span-3 aspect-[4/3]" : "col-span-2 aspect-[3/4]"
-              }`}
+              className="relative aspect-[4/3] overflow-hidden rounded-xl bg-canvas-2"
             >
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes={top ? "(max-width: 768px) 50vw, 0px" : "(max-width: 768px) 33vw, 0px"}
+                sizes="(max-width: 768px) 50vw, 0px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />

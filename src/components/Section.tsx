@@ -24,20 +24,26 @@ export function SectionHeading({
   align = "left",
 }: {
   kicker?: string;
-  title: ReactNode;
+  /** Left out, the kicker stands as the section's heading. */
+  title?: ReactNode;
   intro?: string;
   align?: "left" | "center";
 }) {
+  const Kicker = title ? "p" : "h2";
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {kicker && (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-saffron">
+        <Kicker
+          className={`text-xs font-semibold uppercase tracking-widest text-saffron ${title ? "mb-3" : ""}`}
+        >
           {kicker}
-        </p>
+        </Kicker>
       )}
-      <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-content text-balance md:text-4xl">
-        {title}
-      </h2>
+      {title && (
+        <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-content text-balance md:text-4xl">
+          {title}
+        </h2>
+      )}
       {intro && <p className="mt-4 text-lg leading-relaxed text-content-soft">{intro}</p>}
     </Reveal>
   );

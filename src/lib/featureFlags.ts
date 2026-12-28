@@ -4,6 +4,8 @@
 // design are still being worked out. When it's off:
 //   - /photo-essays renders a "coming soon" banner instead of the listing
 //   - /photo-essays/<slug> 404s
+//   - the navbar's three-line menu on desktop, and every link to the section in
+//     the navbar and footer, are hidden
 //   - the section is left out of sitemap.xml, feed.xml and llms.txt
 //
 // The private writers' area (/write) and draft previews are NOT gated — they're

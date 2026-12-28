@@ -95,7 +95,22 @@ function spreadPins(
   return offsets;
 }
 
-export function IndiaMap({ places }: { places: FilmedPlace[] }) {
+export function IndiaMap({
+  places,
+  featuredId,
+  pinnedId,
+  setPinnedId,
+  hoverId,
+  setHoverId,
+}: {
+  places: FilmedPlace[];
+  /** The place on the slider: lit up from `lg`, where the slider shows. */
+  featuredId?: string;
+  pinnedId: string | null;
+  setPinnedId: (id: string | null) => void;
+  hoverId: string | null;
+  setHoverId: (id: string | null) => void;
+}) {
   // The map is fluid up to max-w-xl, and pins are a fixed pixel size, so how
   // much they overlap depends on the rendered width — measure it and re-solve.
   const wrapper = useRef<HTMLDivElement>(null);
@@ -147,8 +162,6 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
     return () => observer.disconnect();
   }, []);
 
-  const [pinnedId, setPinnedId] = useState<string | null>(null);
-  const [hoverId, setHoverId] = useState<string | null>(null);
   // Delay clearing the hover so the cursor can travel the small gap between
   // the pin and its card without the card vanishing mid-way.
   const hoverTimeout = useRef<number | null>(null);
@@ -205,6 +218,8 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
       {/* Pins */}
       {places.map((p, i) => {
         const isActive = p.id === activeId;
+        // Steps aside while another place is being previewed.
+        const isFeatured = p.id === featuredId && !activeId;
         const [dx, dy] = offsets[p.id] ?? [0, 0];
         return (
           <button
@@ -223,9 +238,9 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
               // a second tap actually closes the card.
               if (unpinning) setHoverId(null);
             }}
-            className={`map-pin absolute z-10 flex h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-transform hover:scale-125 sm:h-5 sm:w-5 ${
+            className={`map-pin absolute flex h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-[scale,background-color] hover:scale-125 sm:h-5 sm:w-5 ${
               isActive ? "bg-saffron" : "bg-content"
-            }`}
+            } z-10 ${isFeatured ? "duration-700 lg:z-[15] lg:scale-125 lg:bg-saffron" : "duration-150"}`}
             style={{
               left: `calc(${(p.x / INDIA_MAP_W) * 100}% + ${dx.toFixed(1)}px)`,
               top: `calc(${(p.y / INDIA_MAP_H) * 100}% + ${dy.toFixed(1)}px)`,
@@ -251,39 +266,59 @@ export function IndiaMap({ places }: { places: FilmedPlace[] }) {
             })`,
           }}
         >
-          {active.thumbnail && (
-            <div className="relative aspect-video bg-canvas-2">
-              <Image
-                src={active.thumbnail}
-                alt={active.title}
-                fill
-                sizes="256px"
-                className="object-cover"
-              />
-            </div>
-          )}
-          <div className="p-3">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-saffron">
-              {active.city}
-            </p>
-            <p className="mt-1 text-sm font-semibold leading-snug text-content">
-              {active.title}
-            </p>
-            <p className="mt-1 text-xs text-content-soft">{active.views}</p>
-            <a
-              href={active.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-saffron transition-colors hover:text-saffron-dark"
-            >
-              <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current" aria-hidden>
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Watch on YouTube <span aria-hidden>→</span>
-            </a>
-          </div>
+          <PlaceCard place={active} />
         </div>
       )}
     </div>
+  );
+}
+
+/** What a place's preview shows, on the map and in the slider beside it. */
+export function PlaceCard({
+  place,
+  clamp = false,
+}: {
+  place: FilmedPlace;
+  /** Holds the title to two lines, for the slider's fixed-height cards. */
+  clamp?: boolean;
+}) {
+  return (
+    <>
+      {place.thumbnail && (
+        <div className="relative aspect-video bg-canvas-2">
+          <Image
+            src={place.thumbnail}
+            alt={place.title}
+            fill
+            sizes="288px"
+            className="object-cover"
+          />
+        </div>
+      )}
+      <div className="p-3">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-saffron">
+          {place.city}
+        </p>
+        <p
+          className={`mt-1 text-sm font-semibold leading-snug text-content ${clamp ? "line-clamp-2" : ""}`}
+        >
+          {place.title}
+        </p>
+        {place.views && (
+          <p className="mt-1 text-xs text-content-soft">{place.views}</p>
+        )}
+        <a
+          href={place.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-saffron transition-colors hover:text-saffron-dark"
+        >
+          <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current" aria-hidden>
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Watch on YouTube <span aria-hidden>→</span>
+        </a>
+      </div>
+    </>
   );
 }
