@@ -279,7 +279,7 @@ export function PlaceCard({
   clamp = false,
 }: {
   place: FilmedPlace;
-  /** Holds the title to two lines, for the slider's fixed-height cards. */
+  /** Holds the city to one line and the title to two, for the slider's fixed-height cards. */
   clamp?: boolean;
 }) {
   return (
@@ -296,7 +296,9 @@ export function PlaceCard({
         </div>
       )}
       <div className="p-3">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-saffron">
+        <p
+          className={`text-[10px] font-bold uppercase tracking-widest text-saffron ${clamp ? "truncate" : ""}`}
+        >
           {place.city}
         </p>
         <p

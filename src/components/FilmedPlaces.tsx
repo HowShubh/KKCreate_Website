@@ -88,7 +88,7 @@ export function FilmedPlaces({
             role="group"
             aria-roledescription="carousel"
             aria-label="Places we've been to"
-            className="relative h-64"
+            className="relative h-[17.25rem]"
             onMouseEnter={() => setResting(true)}
             onMouseLeave={() => setResting(false)}
             onFocus={() => setResting(true)}
