@@ -19,9 +19,6 @@
 /** Where a correction report should go. */
 export const CORRECTIONS_EMAIL = "kkcreate.mate@gmail.com";
 
-/** The year the log starts — everything published after this is reviewed. */
-export const CORRECTIONS_SINCE = 2024;
-
 export const CORRECTION_TYPES = [
   "Research",
   "Writing",
@@ -669,12 +666,8 @@ export function groupCorrections(list: Correction[]): CorrectionGroup[] {
 
 export function correctionStats(list: Correction[]) {
   const videos = new Set(list.map((c) => `${c.format}:${c.title}`));
-  const actioned = list.filter(
-    (c) => c.status === "Corrected" || c.status === "Removed",
-  );
   return {
     errors: list.length,
     videos: videos.size,
-    actioned: actioned.length,
   };
 }
