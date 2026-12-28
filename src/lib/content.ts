@@ -1,6 +1,8 @@
 // Local placeholder content. Replace with CMS-sourced data once the CMS is chosen.
 // Shape is kept flat and serializable so a CMS adapter can drop in with minimal changes.
 
+import { PHOTO_ESSAYS_LIVE } from "@/lib/featureFlags";
+
 export const SITE = {
   company: "K K Create Pvt. Ltd.",
   brand: "KK Create",
@@ -17,11 +19,32 @@ export const SITE = {
   },
 } as const;
 
-export const NAV_LINKS = [
+export type NavLink = {
+  label: string;
+  href: string;
+  /** One line under the label, shown inside the navbar's menu only. */
+  description?: string;
+  comingSoon?: boolean;
+};
+/** Sits behind the navbar's three-line button; the footer lists it directly. */
+export type NavMenu = { label: string; links: NavLink[] };
+
+export const NAV_ITEMS: (NavLink | NavMenu)[] = [
   { label: "Home", href: "/" },
   { label: "Learn", href: "/learn" },
-  { label: "Photo-essays", href: "/photo-essays" },
-] as const;
+  { label: "Video Resources", href: "/video-resources" },
+  {
+    label: "More",
+    links: [
+      {
+        label: "Photo-essays",
+        href: "/photo-essays",
+        description: "Visual stories from the places we film",
+        comingSoon: !PHOTO_ESSAYS_LIVE,
+      },
+    ],
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Catalog

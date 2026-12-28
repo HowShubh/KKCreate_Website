@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { SocialIcon } from "@/components/SocialIcon";
 import { CopyEmail } from "@/components/CopyEmail";
-import { SITE, NAV_LINKS } from "@/lib/content";
+import { SITE, NAV_ITEMS } from "@/lib/content";
 import { getSiteSettings } from "@/lib/settings";
 
 export async function Footer() {
@@ -36,7 +36,9 @@ export async function Footer() {
             Explore
           </h3>
           <ul className="mt-4 space-y-3">
-            {NAV_LINKS.map((link) => (
+            {NAV_ITEMS.flatMap((item) =>
+              "links" in item ? item.links : [item],
+            ).map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
