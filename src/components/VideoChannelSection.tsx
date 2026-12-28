@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Reveal } from "@/components/Reveal";
 import type { VideoChannel } from "@/lib/videoLibrary";
 
 const INITIAL = 9;
@@ -13,7 +14,7 @@ export function VideoChannelSection({ channel }: { channel: VideoChannel }) {
 
   return (
     <section aria-labelledby={`channel-${channel.id}`}>
-      <div className="flex flex-col gap-5 border-t border-hairline pt-8 sm:flex-row sm:items-end sm:justify-between">
+      <Reveal className="flex flex-col gap-5 border-t border-hairline pt-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-saffron">
             {channel.handle} · {channel.videos.length} videos
@@ -36,11 +37,11 @@ export function VideoChannelSection({ channel }: { channel: VideoChannel }) {
         >
           Open on YouTube <span aria-hidden>↗</span>
         </a>
-      </div>
+      </Reveal>
 
       <ul className="mt-8 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.map((video) => (
-          <li key={video.id}>
+        {videos.map((video, i) => (
+          <Reveal as="li" key={video.id} delay={(i % 3) * 100}>
             <a
               href={`https://www.youtube.com/watch?v=${video.id}`}
               target="_blank"
@@ -66,7 +67,7 @@ export function VideoChannelSection({ channel }: { channel: VideoChannel }) {
                 {video.title}
               </h3>
             </a>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

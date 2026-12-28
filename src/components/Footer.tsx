@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { Logo } from "@/components/Logo";
 import { SocialIcon } from "@/components/SocialIcon";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -9,7 +10,7 @@ export async function Footer() {
   const { platforms, contacts } = await getSiteSettings();
   return (
     <footer className="mt-24 overflow-hidden rounded-t-[2.5rem] bg-feature text-paper">
-      <div className="container-page grid gap-12 py-14 md:grid-cols-12">
+      <Reveal className="container-page grid gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo onDark />
           <p className="mt-4 max-w-xs font-display text-lg leading-snug text-paper/80">
@@ -77,7 +78,7 @@ export async function Footer() {
             </li>
           </ul>
         </div>
-      </div>
+      </Reveal>
 
       <div className="border-t border-paper/10">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">

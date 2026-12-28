@@ -9,7 +9,7 @@ export default function VideoResourcesLayout({
 }) {
   return (
     <div className="container-page py-14 md:py-20">
-      <header>
+      <header className="enter-group">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-saffron">
           Video Resources
         </p>

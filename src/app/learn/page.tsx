@@ -7,6 +7,7 @@ import { getCatalogItems } from "@/lib/catalog";
 import { getLearnFormats } from "@/lib/learnFormats";
 import { LearnFormatsSection } from "@/components/LearnFormatsSection";
 import { LearnComingSoon } from "@/components/LearnComingSoon";
+import { Swoosh } from "@/components/Swoosh";
 import { LEARN_LIVE } from "@/lib/featureFlags";
 
 export const metadata: Metadata = LEARN_LIVE
@@ -36,6 +37,32 @@ const FILMSTRIP = [
   { src: "/learn/learn-11.jpg", alt: "The team teaching a live class from the office" },
 ];
 
+// The heading is written in Sanity, so the swoosh looks for these words in it
+// and leaves the heading alone if they are ever changed.
+const SWOOSH_WORDS = /(sustainable) (creator career)/i;
+
+function withSwoosh(heading: string) {
+  const match = heading.match(SWOOSH_WORDS);
+  if (!match) return heading;
+  const [phrase, first, rest] = match;
+  const [before, after] = heading.split(phrase);
+  return (
+    <>
+      {before}
+      <span className="relative sm:inline-block sm:whitespace-nowrap">
+        {first}{" "}
+        {/* Phones break the phrase over two lines, so underline the second. */}
+        <span className="relative inline-block whitespace-nowrap">
+          {rest}
+          <Swoosh className="sm:hidden" />
+        </span>
+        <Swoosh className="max-sm:hidden" />
+      </span>
+      {after}
+    </>
+  );
+}
+
 export default async function LearnPage() {
   if (!LEARN_LIVE) return <LearnComingSoon />;
 
@@ -47,7 +74,7 @@ export default async function LearnPage() {
     <>
       {/* Hero — centered manifesto copy over a scrolling filmstrip */}
       <section className="relative isolate overflow-hidden border-b border-hairline bg-canvas text-content">
-        <div className="container-page flex flex-col items-center pt-14 pb-10 text-center md:pt-24 md:pb-16">
+        <div className="enter-group container-page flex flex-col items-center pt-14 pb-10 text-center md:pt-24 md:pb-16">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-saffron md:text-xs">
             Create · Learn · Scale · Repeat
           </p>
@@ -127,7 +154,7 @@ export default async function LearnPage() {
         heading={
           <SectionHeading
             kicker="From creators, for creators."
-            title={formats.sectionHeading}
+            title={withSwoosh(formats.sectionHeading)}
           />
         }
       />

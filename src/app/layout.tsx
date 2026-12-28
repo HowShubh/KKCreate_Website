@@ -64,6 +64,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col">
+        {/* Without JavaScript nothing would scroll in, so show it all. */}
+        <noscript>
+          <style>{".reveal{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+        </noscript>
         <ThemeProvider defaultTheme={settings.defaultTheme}>
           <Navbar />
           <main className="flex-1">{children}</main>
