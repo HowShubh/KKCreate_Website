@@ -43,7 +43,7 @@ export default async function HomePage() {
           }
         />
         <div className="container-page flex min-h-[86vh] flex-col justify-end pb-8 pt-8 md:justify-center md:py-14">
-          <div className="max-w-2xl">
+          <div className="enter-group max-w-2xl">
             <h1 className="font-display text-5xl font-bold leading-[1.03] tracking-tight text-paper md:text-7xl">
               Making a video
               <br />
@@ -139,9 +139,9 @@ export default async function HomePage() {
             title="Brands we've worked with"
           />
         </div>
-        <div className="mt-10">
+        <Reveal className="mt-10">
           <BrandMarquee />
-        </div>
+        </Reveal>
       </section>
 
       {/* Where we've filmed: dotted India map with video pins */}

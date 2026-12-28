@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "@/components/Reveal";
 import { FAQ } from "@/lib/content";
 
 export function FaqAccordion() {
@@ -11,7 +12,7 @@ export function FaqAccordion() {
       {FAQ.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={item.q}>
+          <Reveal key={item.q} delay={Math.min(i, 5) * 60}>
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
@@ -39,7 +40,7 @@ export function FaqAccordion() {
                 <p className="leading-relaxed text-content-soft">{item.a}</p>
               </div>
             </div>
-          </div>
+          </Reveal>
         );
       })}
     </div>

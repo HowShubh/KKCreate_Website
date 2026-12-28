@@ -18,7 +18,7 @@ export default async function CareersPage() {
   return (
     <section>
       <div className="container-page py-14 md:py-20">
-        <div className="mx-auto max-w-2xl">
+        <div className="enter-group mx-auto max-w-2xl">
           <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-content text-balance md:text-5xl">
             Join our{" "}
             <span className="font-serif font-normal italic text-saffron">

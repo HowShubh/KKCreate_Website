@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { Reveal } from "@/components/Reveal";
 import type { LearnFormats, LearnVideo } from "@/lib/learnFormats";
 
 // "However you learn" section for /learn.
@@ -23,12 +24,12 @@ type Slot = { kind: Kind; collage: string; tilt: string };
 // Order = left-to-right reading order on the collage and the strip order on
 // phones. `collage` positions are percentages of the frame.
 const SLOTS: Slot[] = [
-  { kind: "long", collage: "left-[6%] top-0 w-[19%] z-[11]", tilt: "-rotate-[2.5deg]" },
-  { kind: "long", collage: "left-[7.5%] top-[46%] w-[19%] z-[12]", tilt: "rotate-[1.5deg]" },
-  { kind: "reel", collage: "left-[31%] top-[6%] w-[16%] z-[13]", tilt: "rotate-[2.5deg]" },
-  { kind: "long", collage: "left-[53%] top-[4%] w-[19%] z-[14]", tilt: "rotate-[1.75deg]" },
-  { kind: "long", collage: "left-[51.5%] top-[50%] w-[19%] z-[15]", tilt: "-rotate-[2deg]" },
-  { kind: "reel", collage: "left-[78%] top-[9%] w-[16%] z-[16]", tilt: "-rotate-[2.5deg]" },
+  { kind: "long", collage: "left-[3%] top-0 w-[21%] z-[11]", tilt: "-rotate-[2.5deg]" },
+  { kind: "long", collage: "left-[4.5%] top-[48%] w-[21%] z-[12]", tilt: "rotate-[1.5deg]" },
+  { kind: "reel", collage: "left-[30%] top-[5%] w-[17.5%] z-[13]", tilt: "rotate-[2.5deg]" },
+  { kind: "long", collage: "left-[53%] top-[2%] w-[21%] z-[14]", tilt: "rotate-[1.75deg]" },
+  { kind: "long", collage: "left-[51.5%] top-[50%] w-[21%] z-[15]", tilt: "-rotate-[2deg]" },
+  { kind: "reel", collage: "left-[79.5%] top-[8%] w-[17.5%] z-[16]", tilt: "-rotate-[2.5deg]" },
 ];
 
 // Fixed-size grid patches that fade out radially, so the grid shows in a few
@@ -91,8 +92,9 @@ export function LearnFormatsSection({
         {/* Phones and tablets: looping auto-scroll strip. Two identical
             copies; the marquee shifts by one copy so the loop is seamless.
             pr-4 matches gap-4 so both halves are exactly equal. */}
+        <Reveal className="lg:hidden">
         <div
-          className="marquee-root -mx-5 mt-10 overflow-hidden motion-reduce:overflow-x-auto md:-mx-8 lg:hidden"
+          className="marquee-root -mx-5 mt-10 overflow-hidden motion-reduce:overflow-x-auto md:-mx-8"
           style={{ "--marquee-duration": `${placed.length * 6}s` } as CSSProperties}
         >
           <ul className="marquee-track flex w-max items-center gap-4 py-5 pr-4 pl-5 md:pl-8">
@@ -103,7 +105,7 @@ export function LearnFormatsSection({
                   <VideoCard
                     video={video}
                     kind={slot.kind}
-                    className={`${slot.kind === "reel" ? "w-[140px]" : "w-[230px]"} ${slot.tilt}`}
+                    className={`${slot.kind === "reel" ? "w-[165px]" : "w-[270px]"} ${slot.tilt}`}
                     tabIndex={copy ? -1 : undefined}
                   />
                 </li>
@@ -111,16 +113,23 @@ export function LearnFormatsSection({
             })}
           </ul>
         </div>
+        </Reveal>
 
         {/* Laptop and up: the collage. */}
-        <div className="relative mx-auto mt-14 hidden aspect-[5/2] max-w-[1100px] lg:block">
-          {placed.map(({ slot, video }) => (
-            <VideoCard
+        <div className="relative mx-auto mt-14 hidden aspect-[12/5] lg:block">
+          {placed.map(({ slot, video }, i) => (
+            <Reveal
               key={video.url}
-              video={video}
-              kind={slot.kind}
-              className={`absolute ${slot.collage} ${slot.tilt} hover:z-40 hover:-translate-y-1.5 hover:rotate-0`}
-            />
+              pop
+              delay={i * 110}
+              className={`absolute ${slot.collage} hover:z-40`}
+            >
+              <VideoCard
+                video={video}
+                kind={slot.kind}
+                className={`${slot.tilt} hover:-translate-y-1.5 hover:rotate-0`}
+              />
+            </Reveal>
           ))}
         </div>
 
@@ -175,7 +184,7 @@ function VideoCard({
             src={video.thumbnail}
             alt=""
             fill
-            sizes={kind === "reel" ? "180px" : "240px"}
+            sizes={kind === "reel" ? "215px" : "270px"}
             className="object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         ) : (

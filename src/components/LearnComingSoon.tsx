@@ -5,7 +5,7 @@ import Link from "next/link";
 export function LearnComingSoon() {
   return (
     <section>
-      <div className="container-page flex flex-col items-center py-24 text-center md:py-36">
+      <div className="enter-group container-page flex flex-col items-center py-24 text-center md:py-36">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-saffron">
           Learn
         </p>

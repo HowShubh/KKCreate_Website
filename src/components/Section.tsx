@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { Reveal } from "@/components/Reveal";
 
 export function Section({
   id,
@@ -28,7 +29,7 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <Reveal className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {kicker && (
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-saffron">
           {kicker}
@@ -38,6 +39,6 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && <p className="mt-4 text-lg leading-relaxed text-content-soft">{intro}</p>}
-    </div>
+    </Reveal>
   );
 }

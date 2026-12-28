@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/Reveal";
 import { CorrectionsList } from "@/components/CorrectionsList";
 import {
   CORRECTIONS,
@@ -23,16 +24,16 @@ export default function CorrectionsPage() {
     <section>
       {/* The tab above already names this section on screen. */}
       <h2 className="sr-only">Corrections</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:gap-4">
+      <Reveal as="dl" className="grid grid-cols-2 gap-3 sm:gap-4">
         <Stat value={stats.errors} label="errors listed" />
         <Stat value={stats.videos} label="videos affected" />
-      </dl>
+      </Reveal>
 
       <div className="mt-10">
         <CorrectionsList corrections={CORRECTIONS} />
       </div>
 
-      <aside className="mt-12 rounded-2xl border border-saffron/30 bg-saffron/5 p-6 md:p-7">
+      <Reveal as="aside" className="mt-12 rounded-2xl border border-saffron/30 bg-saffron/5 p-6 md:p-7">
         <h2 className="font-display text-xl font-semibold text-content">
           Spotted an error?
         </h2>
@@ -48,7 +49,7 @@ export default function CorrectionsPage() {
           . Every report gets read, and the ones that hold up end up on this
           page.
         </p>
-      </aside>
+      </Reveal>
     </section>
   );
 }

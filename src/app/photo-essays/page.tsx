@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EssayPhoto } from "@/components/EssayPhoto";
+import { Reveal } from "@/components/Reveal";
 import { PhotoEssaysComingSoon } from "@/components/PhotoEssaysComingSoon";
 import { PHOTO_ESSAYS_LIVE } from "@/lib/featureFlags";
 import {
@@ -50,7 +51,7 @@ export default async function PhotoEssaysPage({
       {/* Hero */}
       <section>
         <div className="container-page grid items-center gap-12 py-10 md:grid-cols-2 md:py-16">
-          <div>
+          <div className="enter-group">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-saffron">
               Photo-essays
             </p>
@@ -100,7 +101,9 @@ export default async function PhotoEssaysPage({
 
           <div className="mt-4">
             {pageEssays.map((essay) => (
-              <EssayRow key={essay.slug} essay={essay} />
+              <Reveal key={essay.slug} className="border-t border-hairline first:border-t-0">
+                <EssayRow essay={essay} />
+              </Reveal>
             ))}
           </div>
 
@@ -156,7 +159,7 @@ function EssayRow({ essay }: { essay: PhotoEssay }) {
   return (
     <Link
       href={`/photo-essays/${essay.slug}`}
-      className="group grid grid-cols-1 gap-6 border-t border-hairline py-8 first:border-t-0 sm:grid-cols-[1fr_auto] sm:items-center"
+      className="group grid grid-cols-1 gap-6 py-8 sm:grid-cols-[1fr_auto] sm:items-center"
     >
       <div>
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-saffron">

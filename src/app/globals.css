@@ -311,3 +311,93 @@ article:hover .orbit-back {
     animation: none;
   }
 }
+
+/* Site-wide motion: things start blurred and low, then sharpen as they rise.
+   .enter-group staggers its children on page load; .reveal (the Reveal
+   component) does the same on scroll. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(10px);
+  }
+}
+@keyframes enter-nav {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+.enter-group > * {
+  animation: enter 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+.enter-group > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.enter-group > :nth-child(3) {
+  animation-delay: 0.26s;
+}
+.enter-group > :nth-child(4) {
+  animation-delay: 0.4s;
+}
+.enter-group > :nth-child(n + 5) {
+  animation-delay: 0.52s;
+}
+.enter-nav {
+  animation: enter-nav 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+.reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+    filter 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.reveal:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(10px);
+}
+.reveal-pop:not([data-shown]) {
+  transform: scale(0.8);
+}
+
+.swoosh path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.5, 0, 0.2, 1) 0.55s;
+}
+.reveal:not([data-shown]) .swoosh path {
+  stroke-dashoffset: 1;
+}
+
+/* Main buttons grow a touch under the pointer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.rounded-full.bg-saffron {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      scale 0.25s ease;
+  }
+  a.rounded-full.bg-saffron:hover {
+    scale: 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-group > *,
+  .enter-nav {
+    animation: none;
+  }
+  .reveal,
+  .swoosh path {
+    transition: none;
+  }
+  .reveal:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .reveal:not([data-shown]) .swoosh path {
+    stroke-dashoffset: 0;
+  }
+}

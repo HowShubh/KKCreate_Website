@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Reveal } from "@/components/Reveal";
 import { SocialIcon } from "@/components/SocialIcon";
 import {
   CORRECTION_TYPES,
@@ -82,7 +83,8 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
 
       <ul className="mt-6 border-t border-hairline">
         {groups.map((group) => (
-          <li
+          <Reveal
+            as="li"
             key={group.key}
             className="grid gap-x-10 gap-y-5 border-b border-hairline py-8 md:grid-cols-[minmax(0,16rem)_1fr] lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-x-16 md:py-10"
           >
@@ -115,7 +117,7 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
                 <Entry key={item.id} item={item} />
               ))}
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

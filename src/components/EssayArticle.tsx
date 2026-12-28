@@ -26,7 +26,7 @@ export function EssayArticle({
   return (
     <article className="pb-4 md:pb-8">
       {/* Header */}
-      <header className="mx-auto max-w-[760px] px-5 pt-10 md:px-8 md:pt-16">
+      <header className="enter-group mx-auto max-w-[760px] px-5 pt-10 md:px-8 md:pt-16">
         <div className="flex flex-wrap items-center gap-3.5 text-sm">
           <Link
             href="/photo-essays"

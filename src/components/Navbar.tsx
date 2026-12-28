@@ -21,7 +21,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-canvas/85 backdrop-blur-md">
+    <header className="enter-nav sticky top-0 z-50 border-b border-hairline bg-canvas/85 backdrop-blur-md">
       <nav className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
           <Logo priority />
