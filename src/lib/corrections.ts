@@ -73,7 +73,7 @@ export const CORRECTIONS: Correction[] = [
     format: "Long form",
     channel: "KK Create",
     type: "Research",
-    status: "Under review",
+    status: "Corrected",
     what: "In the intro we said “Ek gaon mein teen mein se ek bachha disabled hai.” There is no official headcount of people affected by radiation around Jadugoda. The article we drew on described what reporters observed in one village, Bango. It was not a survey, and it was not about Jadugoda as a whole. We repeated the same claim in a short.",
     sources: [
       {
@@ -86,7 +86,7 @@ export const CORRECTIONS: Correction[] = [
       },
     ],
     action:
-      "We are trimming the claim from the video. We are also moving fact-checking later in the process, so claims are re-checked after the edit is locked and not only at script stage.",
+      "The claim has been trimmed from the video. We are also moving fact-checking later in the process, so claims are re-checked after the edit is locked and not only at script stage.",
   },
   {
     id: "dharavi-most-populated",
@@ -105,7 +105,7 @@ export const CORRECTIONS: Correction[] = [
       },
     ],
     action:
-      "A correction was added on YouTube. The line is being trimmed from the video.",
+      "A correction was added on YouTube. The line has been trimmed from the video.",
   },
   {
     id: "highest-village-title",
@@ -288,24 +288,22 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "kani-art-origin",
     title: "Kani Art of Kashmir",
-    url: "https://www.instagram.com/reel/DVA2Q_0kSzm/",
     format: "Short form",
     channel: "KK Create",
     type: "Research",
     status: "Removed",
     what: "We said the craft of weaving Kani shawls came from Persia during the Mughal era. Kani weaving did flourish under the Mughals, particularly under Akbar, but no reliable source establishes that it arrived in India then.",
-    action: "Being removed.",
+    action: "The reel has been removed.",
   },
   {
     id: "kani-art-visual",
     title: "Kani Art of Kashmir",
-    url: "https://www.instagram.com/reel/DVA2Q_0kSzm/",
     format: "Short form",
     channel: "KK Create",
     type: "Visual",
     status: "Removed",
     what: "Over the line about the Mughal era we showed a picture of Sultan Zayn al-Abidin. He was not a Mughal. He was a Sultan of Kashmir from the Shah Miri dynasty.",
-    action: "Being removed.",
+    action: "The reel has been removed.",
   },
   {
     id: "types-of-eid",
