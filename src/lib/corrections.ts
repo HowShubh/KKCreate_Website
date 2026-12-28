@@ -110,17 +110,20 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "highest-village-title",
     title: "Inside India's HIGHEST village! (11,725 feet)",
+    // Since retitled on YouTube.
+    url: "https://www.youtube.com/watch?v=Xq_NR-ZZMg0",
     format: "Long form",
     channel: "KK Create",
     type: "Writing",
-    status: "Under review",
+    status: "Corrected",
     what: "The title was wrong. The village in the video is in Ladakh. India's highest village is Komic in Spiti, Himachal Pradesh, at 15,049 feet.",
     action:
-      "The title is being changed. Titles are now fact-checked before publishing, the same as the script. They were not before.",
+      "The title has been changed. Titles are now fact-checked before publishing, the same as the script. They were not before.",
   },
   {
     id: "amaravati-committee",
     title: "I investigated India's failed city of Rs 6,67,000 CRORES",
+    url: "https://www.youtube.com/watch?v=yAlkXoqjeUI",
     format: "Long form",
     channel: "KK Create",
     type: "Research",
@@ -149,6 +152,8 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "salt-desert-map",
     title: "Inside world's LARGEST salt desert!",
+    // Since retitled on YouTube.
+    url: "https://www.youtube.com/watch?v=TdYCKNtgnHE",
     format: "Long form",
     channel: "KK Create",
     type: "Visual",
@@ -166,6 +171,8 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "addiction-artwork",
     title: "I Investigated India's Most Dangerous Addiction",
+    // A collaboration, hosted on Traya Health's channel.
+    url: "https://www.youtube.com/watch?v=akmKSPV_TKs",
     format: "Long form",
     channel: "KK Create",
     type: "Copyright",
@@ -193,6 +200,7 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "orry-remarks",
     title: "Orry on PM Modi, social issues & online hate",
+    url: "https://www.youtube.com/watch?v=82gqnONX5IQ",
     format: "Long form",
     channel: "Learn",
     type: "Editorial",

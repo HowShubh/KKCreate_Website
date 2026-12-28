@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SocialIcon } from "@/components/SocialIcon";
 import {
   CORRECTION_TYPES,
   groupCorrections,
@@ -89,22 +90,24 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
                 corrections scroll past on a tall group. */}
             <div className="md:sticky md:top-24 md:self-start">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-saffron">
-                {group.format} · {group.channel}
+                {group.format} ·{" "}
+                {group.channel === "Learn" ? "Learn by KK Create" : group.channel}
               </p>
               <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-content">
-                {group.title}
+                {group.url ? (
+                  <a
+                    href={group.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-saffron"
+                  >
+                    {group.title}
+                  </a>
+                ) : (
+                  group.title
+                )}
               </h3>
-              {group.url && (
-                <a
-                  href={group.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-[13px] font-medium text-content-soft transition-colors hover:border-content/25 hover:text-content"
-                >
-                  Watch
-                  <ArrowIcon />
-                </a>
-              )}
+              {group.url && <WatchLink url={group.url} title={group.title} />}
             </div>
 
             <div className="divide-y divide-hairline">
@@ -122,6 +125,28 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
         </p>
       )}
     </div>
+  );
+}
+
+/** Says where the video lives, so it reads as a link to the video itself. */
+function WatchLink({ url, title }: { url: string; title: string }) {
+  const instagram = url.includes("instagram.com");
+  const platform = instagram ? "Instagram" : "YouTube";
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Watch on ${platform}: ${title}`}
+      className="mt-4 inline-flex items-center gap-2 rounded-full border border-content/25 bg-card px-4 py-2 text-sm font-semibold text-content transition-colors hover:border-saffron hover:text-saffron"
+    >
+      <SocialIcon
+        name={instagram ? "instagram" : "youtube"}
+        className={`h-[18px] w-[18px] ${instagram ? "" : "text-[#ff0033]"}`}
+      />
+      Watch on {platform}
+      <ArrowIcon />
+    </a>
   );
 }
 
