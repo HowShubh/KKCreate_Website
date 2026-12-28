@@ -22,7 +22,7 @@ export function CatalogPosters({ items }: { items: CatalogItem[] }) {
           workshops={workshops}
           courses={
             <div className="grid gap-5">
-              {courses.map((c) => <CourseBanner key={c.id} item={c} orbit />)}
+              {courses.map((c) => <CourseBanner key={c.id} item={c} />)}
             </div>
           }
         />
