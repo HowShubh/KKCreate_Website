@@ -3,7 +3,15 @@ import { legacyLandingPageRedirects } from "./src/lib/legacyLandingPages";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return legacyLandingPageRedirects();
+    return [
+      ...legacyLandingPageRedirects(),
+      // The corrections log had its own URL before it joined Video Resources.
+      {
+        source: "/corrections",
+        destination: "/video-resources/corrections",
+        permanent: true,
+      },
+    ];
   },
   images: {
     remotePatterns: [

@@ -42,6 +42,11 @@ ${essaySection}## Learn
 - [Courses & workshops](${SITE_URL}/learn): video-making courses, live workshops and ebooks for creators
 - [Full catalog](${SITE_URL}/catalog): everything we teach
 
+## Video Resources
+
+- [Video library](${SITE_URL}/video-resources): every long-form video from the KK Create and Learn by KK Create YouTube channels
+- [Corrections](${SITE_URL}/video-resources/corrections): errors found in our videos, with sources and what we did about each
+
 ## Contact
 
 - Brands and creators: kkcreate.mate@gmail.com

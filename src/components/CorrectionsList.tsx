@@ -83,7 +83,7 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
         {groups.map((group) => (
           <li
             key={group.key}
-            className="grid gap-x-10 gap-y-5 border-b border-hairline py-8 md:grid-cols-[minmax(0,16rem)_1fr] md:py-10"
+            className="grid gap-x-10 gap-y-5 border-b border-hairline py-8 md:grid-cols-[minmax(0,16rem)_1fr] lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-x-16 md:py-10"
           >
             {/* Left rail: which video this is. Sticks while its own
                 corrections scroll past on a tall group. */}
@@ -91,9 +91,9 @@ export function CorrectionsList({ corrections }: { corrections: Correction[] }) 
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-saffron">
                 {group.format} · {group.channel}
               </p>
-              <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-content">
+              <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-content">
                 {group.title}
-              </h2>
+              </h3>
               {group.url && (
                 <a
                   href={group.url}
@@ -141,7 +141,7 @@ function Entry({ item }: { item: Correction }) {
         </span>
       </div>
 
-      <p className="mt-2.5 text-[15px] leading-relaxed text-content">
+      <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-content">
         {item.what}
       </p>
 
@@ -162,7 +162,7 @@ function Entry({ item }: { item: Correction }) {
         </ul>
       )}
 
-      <p className="mt-3 text-[14px] leading-relaxed text-content-soft">
+      <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-content-soft">
         <span className="font-semibold text-content">What we did. </span>
         {item.action}
       </p>

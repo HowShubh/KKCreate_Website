@@ -1,4 +1,4 @@
-// Public corrections log for /corrections.
+// Public corrections log for /video-resources/corrections.
 //
 // Source of truth today is this file: the entries are transcribed from the
 // internal "Corrections 2.0" review doc, rewritten for a public audience.
