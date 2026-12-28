@@ -3,7 +3,6 @@ import { CorrectionsList } from "@/components/CorrectionsList";
 import {
   CORRECTIONS,
   CORRECTIONS_EMAIL,
-  CORRECTIONS_SINCE,
   correctionStats,
 } from "@/lib/corrections";
 
@@ -24,24 +23,10 @@ export default function CorrectionsPage() {
     <section>
       {/* The tab above already names this section on screen. */}
       <h2 className="sr-only">Corrections</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <dl className="grid grid-cols-2 gap-3 sm:gap-4">
         <Stat value={stats.errors} label="errors listed" />
         <Stat value={stats.videos} label="videos affected" />
-        <Stat value={CORRECTIONS_SINCE} label="reviewed from" />
       </dl>
-
-      <div className="mt-6 rounded-2xl border border-hairline bg-card p-5 md:p-6">
-        <p className="text-[15px] leading-relaxed text-content-soft">
-          This log covers everything published after January{" "}
-          {CORRECTIONS_SINCE}. An entry stays up once it is here, including
-          the ones where we decided to leave the video as it is. So far,{" "}
-          <strong className="font-semibold text-content">
-            {stats.actioned} of {stats.errors}
-          </strong>{" "}
-          have been corrected or taken down. Where the record is
-          genuinely contested rather than simply wrong, we say so.
-        </p>
-      </div>
 
       <div className="mt-10">
         <CorrectionsList corrections={CORRECTIONS} />
@@ -71,7 +56,6 @@ export default function CorrectionsPage() {
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="rounded-2xl border border-hairline bg-card px-5 py-4">
-      {/* Years are counts of nothing — no thousands separator on them. */}
       <dt className="sr-only">{label}</dt>
       <dd>
         <span className="block font-display text-3xl font-bold tracking-tight text-content">
