@@ -1,5 +1,6 @@
 import { FILMED_PLACES, type FilmedPlace } from "@/lib/content";
 import { projectLatLng } from "@/lib/india-projection";
+import library from "@/lib/videoLibrary.json";
 import { sanityClient } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
 
@@ -22,6 +23,11 @@ const QUERY = `*[_type == "filmedPlace"] | order(city asc){
 }`;
 
 const CACHE = { next: { tags: ["filmed-places"], revalidate: 300 } };
+
+// Titles saved with the video library, for when YouTube can't be asked.
+const SAVED_TITLES = new Map(
+  Object.values(library).flatMap((videos) => videos.map((v) => [v.id, v.title])),
+);
 
 /** Extracts the YouTube video id from any common YouTube URL form. */
 function youtubeId(url?: string): string | null {
@@ -116,11 +122,12 @@ export async function getFilmedPlaces(): Promise<FilmedPlace[]> {
 
     return placed.map((d) => {
       const { x, y } = projectLatLng(d.location!.lat!, d.location!.lng!);
-      const meta = liveMeta[youtubeId(d.url) ?? ""] ?? {};
+      const videoId = youtubeId(d.url) ?? "";
+      const meta = liveMeta[videoId] ?? {};
       return {
         id: d._id,
         city: d.city,
-        title: d.title || meta.title || "",
+        title: d.title || meta.title || SAVED_TITLES.get(videoId) || "",
         views: d.views || meta.views || "",
         url: d.url ?? "#",
         thumbnail: d.thumbnail

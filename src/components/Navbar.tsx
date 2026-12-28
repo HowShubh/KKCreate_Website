@@ -210,7 +210,7 @@ function MenuLinks({
             onClick={onNavigate}
             className="group/row block rounded-xl px-3 py-3 transition-colors hover:bg-content/5"
           >
-            <span className="flex items-center justify-between gap-3">
+            <span className="block">
               <span
                 className={`text-base font-semibold transition-colors group-hover/row:text-saffron ${
                   isActive(pathname, link.href) ? "text-saffron" : "text-content"
@@ -218,11 +218,6 @@ function MenuLinks({
               >
                 {link.label}
               </span>
-              {link.comingSoon && (
-                <span className="shrink-0 rounded-full border border-saffron/40 px-2 py-0.5 text-[11px] font-medium text-saffron">
-                  Coming soon
-                </span>
-              )}
             </span>
             {link.description && (
               <span className="mt-0.5 block text-[13px] text-content-soft">

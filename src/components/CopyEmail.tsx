@@ -1,6 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+/** Puts text on the clipboard. False if the browser wouldn't allow it. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fallback for older browsers / non-secure contexts.
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      ta.remove();
+    }
+  }
+}
+
+/**
+ * A contact card's call to action: clicking it copies the address and says so
+ * in place of the label. If copying is blocked it shows the address instead.
+ */
+export function CopyEmailCta({ email, label }: { email: string; label: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "blocked">("idle");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  async function copy() {
+    const ok = await copyText(email);
+    window.clearTimeout(timer.current);
+    setStatus(ok ? "copied" : "blocked");
+    if (ok) timer.current = window.setTimeout(() => setStatus("idle"), 2500);
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="mt-5 inline-flex cursor-pointer select-text items-center gap-1.5 text-left font-semibold text-saffron transition-colors hover:text-saffron-dark"
+    >
+      <span aria-live="polite">
+        {status === "copied"
+          ? "Email copied to your clipboard"
+          : status === "blocked"
+            ? email
+            : label}
+      </span>
+      {status !== "blocked" && (
+        <span aria-hidden>{status === "copied" ? "✓" : "→"}</span>
+      )}
+    </button>
+  );
+}
 
 // Shows an email as a mailto: link (opens the visitor's mail app) with a copy
 // button beside it, so if no mail handler is set they can still grab the
@@ -22,23 +81,7 @@ export function CopyEmail({
     tone === "onLight" ? "text-content-soft" : "text-paper/45";
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      // Fallback for older browsers / non-secure contexts.
-      const ta = document.createElement("textarea");
-      ta.value = email;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        /* ignore */
-      }
-      document.body.removeChild(ta);
-    }
+    await copyText(email);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   }
