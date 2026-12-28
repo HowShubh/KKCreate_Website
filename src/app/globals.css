@@ -286,3 +286,28 @@ body:has(.editor-root) > footer {
     transition: none;
   }
 }
+
+/* Course banner: logos circling the instructors. The ring turns one way and
+   each logo turns back, so the logos stay upright. Pauses on hover. */
+.orbit,
+.orbit-back {
+  animation: orbit 60s linear infinite;
+}
+.orbit-back {
+  animation-direction: reverse;
+}
+article:hover .orbit,
+article:hover .orbit-back {
+  animation-play-state: paused;
+}
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit-back {
+    animation: none;
+  }
+}
