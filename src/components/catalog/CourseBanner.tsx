@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { AI_COURSE_ID } from "@/lib/catalogArt";
 import type { CatalogItem } from "@/lib/content";
 import { withUtm } from "@/lib/utm";
+import { CourseOrbit, ORBIT_FIELD } from "./CourseOrbit";
 import { Artwork, FALLBACK_FIELD, linkProps, registerHref } from "./shared";
 
 const hand = Kalam({ subsets: ["latin"], weight: "700", display: "swap" });
@@ -46,19 +47,25 @@ function AiCourseArt() {
   );
 }
 
-/** Full-width banner for a course: facts and links beside the artwork. */
-export function CourseBanner({ item }: { item: CatalogItem }) {
+/** Full-width banner for a course: facts and links beside the artwork. The AI
+    course has two looks: sticky notes (Learn) and, with `orbit`, AI logos. */
+export function CourseBanner({ item, orbit }: { item: CatalogItem; orbit?: boolean }) {
   const custom = item.id === AI_COURSE_ID;
+  const look = !custom
+    ? { style: { backgroundColor: FALLBACK_FIELD }, text: "text-paper", button: "bg-saffron text-ink hover:bg-marigold", base: "", art: <Artwork item={item} sizes={SIZES} /> }
+    : orbit
+      ? { style: { backgroundColor: ORBIT_FIELD }, text: "text-paper", button: "bg-paper text-ink hover:bg-white", base: "max-md:bg-[#380a1d]", art: <CourseOrbit /> }
+      : { style: PAPER, text: "text-ink", button: "bg-saffron text-ink hover:bg-marigold", base: "max-md:bg-[#fff6e0]", art: <AiCourseArt /> };
   const hasDetails = item.knowMoreUrl !== "#" && item.knowMoreUrl !== item.enrollUrl;
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
   return (
-    <article className={`thumb-lift thumb-lift-wide relative isolate grid overflow-hidden rounded-2xl md:min-h-[30rem] md:grid-cols-2 ${custom ? "text-ink" : "text-paper"}`} style={custom ? PAPER : { backgroundColor: FALLBACK_FIELD }}>
-      <div className="relative z-10 flex flex-col items-start justify-center p-6 md:p-10 lg:p-12">
-        <h3 className="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance lg:text-6xl">{item.title}</h3>
+    <article className={`thumb-lift thumb-lift-wide relative isolate grid overflow-hidden rounded-2xl ${orbit ? "md:min-h-[23rem] md:grid-cols-[9fr_11fr] lg:w-[calc((200%-1.25rem)/3)]" : "md:min-h-[30rem] md:grid-cols-2"} ${look.text}`} style={look.style}>
+      <div className={`relative z-10 flex flex-col items-start justify-center p-6 ${orbit ? "md:p-8 md:pr-2" : "md:p-10 lg:p-12"} ${look.base}`}>
+        <h3 className={`font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance ${orbit ? "md:text-[2.25rem]" : "lg:text-6xl"}`}>{item.title}</h3>
         {item.description && <p className="mt-4 max-w-md leading-relaxed md:text-lg">{item.description.split("\n")[0]}</p>}
         {item.duration && <p className="mt-4 font-semibold">{item.duration}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-8">
-          <a href={registerHref(item)} {...linkProps} className={`rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-marigold ${focus}`}>
+          <a href={registerHref(item)} {...linkProps} className={`rounded-full px-6 py-3 text-sm font-semibold transition-colors ${look.button} ${focus}`}>
             Register now
           </a>
           {hasDetails && (
@@ -68,7 +75,8 @@ export function CourseBanner({ item }: { item: CatalogItem }) {
           )}
         </div>
       </div>
-      <div className="@container relative aspect-[100/79] md:aspect-auto">{custom ? <AiCourseArt /> : <Artwork item={item} sizes={SIZES} />}</div>
+      {/* On phones the artwork comes first, and the copy sits on its own base. */}
+      <div className="@container relative aspect-[100/79] max-md:order-first max-md:overflow-hidden md:aspect-auto">{look.art}</div>
     </article>
   );
 }
