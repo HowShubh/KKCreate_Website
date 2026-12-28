@@ -59,9 +59,9 @@ export function CourseBanner({ item, orbit }: { item: CatalogItem; orbit?: boole
   const hasDetails = item.knowMoreUrl !== "#" && item.knowMoreUrl !== item.enrollUrl;
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
   return (
-    <article className={`thumb-lift thumb-lift-wide relative isolate grid overflow-hidden rounded-2xl ${orbit ? "md:min-h-[23rem] md:grid-cols-[9fr_11fr] lg:w-[calc((200%-1.25rem)/3)]" : "md:min-h-[30rem] md:grid-cols-2"} ${look.text}`} style={look.style}>
-      <div className={`relative z-10 flex flex-col items-start justify-center p-6 ${orbit ? "md:p-8 md:pr-2" : "md:p-10 lg:p-12"} ${look.base}`}>
-        <h3 className={`font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance ${orbit ? "md:text-[2.25rem]" : "lg:text-6xl"}`}>{item.title}</h3>
+    <article className={`thumb-lift thumb-lift-wide relative isolate grid overflow-hidden rounded-2xl ${orbit ? "md:min-h-[23rem] md:grid-cols-[9fr_11fr] lg:min-h-[24rem] lg:grid-cols-[1fr_30rem] xl:pr-16" : "md:min-h-[30rem] md:grid-cols-2"} ${look.text}`} style={look.style}>
+      <div className={`relative z-10 flex flex-col items-start justify-center p-6 ${orbit ? "md:p-8 md:pr-2 lg:pl-12" : "md:p-10 lg:p-12"} ${look.base}`}>
+        <h3 className={`font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance ${orbit ? "md:text-[2.25rem] xl:text-5xl" : "lg:text-6xl"}`}>{item.title}</h3>
         {item.description && <p className="mt-4 max-w-md leading-relaxed md:text-lg">{item.description.split("\n")[0]}</p>}
         {item.duration && <p className="mt-4 font-semibold">{item.duration}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-8">
