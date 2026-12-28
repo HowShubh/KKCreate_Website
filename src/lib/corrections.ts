@@ -588,6 +588,7 @@ export const CORRECTIONS: Correction[] = [
   {
     id: "mutton-prasad",
     title: "Mutton Prasad",
+    url: "https://www.instagram.com/reel/DLrRgb2yRey/",
     format: "Short form",
     channel: "KK Create",
     type: "Research",
